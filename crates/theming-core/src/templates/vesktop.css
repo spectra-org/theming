@@ -1,0 +1,206 @@
+/**
+ * @name Spectra
+ * @description Spectra's current colours, written by spectra-theming.
+ */
+/* Every text, icon and control colour is set, not only the backgrounds:
+   whatever is left keeps Discord's own theme value, white text in its dark
+   theme, which is white on white under a light Spectra scheme. The variable
+   list follows catppuccin/discord (MIT, src/components/_variables.scss). */
+:root,
+.theme-dark,
+.theme-light,
+.visual-refresh {
+  --background-primary: {{surface}} !important;
+  --background-secondary: {{surfaceContainer}} !important;
+  --background-secondary-alt: {{surfaceContainer}} !important;
+  --background-tertiary: {{surfaceContainerLowest}} !important;
+  --background-floating: {{surfaceContainerLowest}} !important;
+  --background-accent: {{surfaceContainerHighest}} !important;
+  --background-base-lowest: {{surfaceContainerLowest}} !important;
+  --background-base-lower: {{surfaceContainer}} !important;
+  --background-base-low: {{surfaceContainer}} !important;
+  --background-surface-high: {{surfaceContainerHigh}} !important;
+  --background-surface-higher: {{surfaceContainerHigh}} !important;
+  --background-surface-highest: {{surfaceContainerHighest}} !important;
+  --background-modifier-hover: {{surfaceContainerHigh}} !important;
+  --background-modifier-selected: {{surfaceContainerHighest}} !important;
+  --background-code: {{base00}} !important;
+  --bg-surface-raised: {{surfaceContainer}} !important;
+  --app-frame-background: {{surfaceContainerLowest}} !important;
+  --home-background: {{surface}} !important;
+  --chat-background: {{surface}} !important;
+  --chat-background-default: {{surface}} !important;
+  --channeltextarea-background: {{surfaceContainerHigh}} !important;
+  --card-background-default: {{surfaceContainerHigh}} !important;
+  --modal-background: {{surface}} !important;
+  --modal-footer-background: {{surfaceContainer}} !important;
+  --custom-channel-members-bg: {{surfaceContainer}} !important;
+  --user-profile-overlay-background: {{surfaceContainer}} !important;
+  --user-profile-overlay-background-hover: {{surfaceContainerHigh}} !important;
+
+  --text-normal: {{onSurface}} !important;
+  --text-default: {{onSurface}} !important;
+  --text-primary: {{onSurface}} !important;
+  --text-strong: {{onSurface}} !important;
+  --text-secondary: {{onSurfaceVariant}} !important;
+  --text-subtle: {{onSurfaceVariant}} !important;
+  --text-muted: {{onSurfaceVariant}} !important;
+  --text-tertiary: {{onSurfaceVariant}} !important;
+  --text-brand: {{primary}} !important;
+  --text-link: {{primary}} !important;
+  --text-feedback-critical: {{error}} !important;
+  --chat-text-muted: {{onSurfaceVariant}} !important;
+  --header-primary: {{onSurface}} !important;
+  --header-secondary: {{onSurfaceVariant}} !important;
+  --header-muted: {{onSurfaceVariant}} !important;
+  --logo-primary: {{onSurface}} !important;
+
+  --interactive-normal: {{onSurfaceVariant}} !important;
+  --interactive-hover: {{onSurface}} !important;
+  --interactive-active: {{onSurface}} !important;
+  --interactive-muted: {{outline}} !important;
+  --interactive-text-default: {{onSurfaceVariant}} !important;
+  --interactive-text-hover: {{onSurface}} !important;
+  --interactive-text-active: {{onSurface}} !important;
+  --interactive-icon-default: {{onSurfaceVariant}} !important;
+  --interactive-icon-hover: {{onSurface}} !important;
+  --interactive-icon-active: {{onSurface}} !important;
+  --channels-default: {{onSurfaceVariant}} !important;
+  --channel-icon: {{onSurfaceVariant}} !important;
+  --icon-default: {{onSurface}} !important;
+  --icon-strong: {{onSurface}} !important;
+  --icon-subtle: {{onSurfaceVariant}} !important;
+  --icon-muted: {{onSurfaceVariant}} !important;
+
+  --input-background-default: {{surfaceContainerHigh}} !important;
+  --input-text-default: {{onSurface}} !important;
+  --input-placeholder-text-default: {{onSurfaceVariant}} !important;
+  --input-border-default: {{outline}} !important;
+  --channel-text-area-placeholder: {{onSurfaceVariant}} !important;
+  --textbox-markdown-syntax: {{outline}} !important;
+
+  --control-primary-background-default: {{primary}} !important;
+  --control-primary-text-default: {{onPrimary}} !important;
+  --control-secondary-background-default: {{surfaceContainerHighest}} !important;
+  --control-secondary-text-default: {{onSurface}} !important;
+  --control-secondary-text-hover: {{onSurface}} !important;
+  --button-outline-primary-text: {{onSurface}} !important;
+  --mention-foreground: {{primary}} !important;
+
+  --brand-500: {{primary}} !important;
+  --brand-experiment: {{primary}} !important;
+  --border-subtle: {{outlineVariant}} !important;
+  --status-danger: {{error}} !important;
+
+  /* Code: Discord's highlight.js theme is per mode and its plain code text
+     stays light under a light scheme, so blocks, inline code and the tokens
+     are set from the base16 palette (the terminal targets' mapping). */
+  --spectra-code-bg: {{base00}};
+  --spectra-code-fg: {{base05}};
+  --spectra-code-border: {{base02}};
+  --spectra-hljs-comment: {{base03}};
+  --spectra-hljs-keyword: color-mix(in srgb, {{base0E}} 60%, {{base05}});
+  --spectra-hljs-string: color-mix(in srgb, {{base0B}} 60%, {{base05}});
+  --spectra-hljs-number: color-mix(in srgb, {{base09}} 60%, {{base05}});
+  --spectra-hljs-title: color-mix(in srgb, {{base0D}} 60%, {{base05}});
+  --spectra-hljs-attr: color-mix(in srgb, {{base0A}} 60%, {{base05}});
+  --spectra-hljs-built-in: color-mix(in srgb, {{base0C}} 60%, {{base05}});
+  --spectra-hljs-variable: color-mix(in srgb, {{base08}} 60%, {{base05}});
+  --spectra-hljs-meta: color-mix(in srgb, {{base0F}} 60%, {{base05}});
+  --spectra-hljs-name: color-mix(in srgb, {{base08}} 60%, {{base05}});
+  --spectra-hljs-addition: color-mix(in srgb, {{base0B}} 60%, {{base05}});
+  --spectra-hljs-deletion: color-mix(in srgb, {{base08}} 60%, {{base05}});
+}
+
+/* Code is self-contained: its background and every text colour come from the
+   same Spectra palette, so it reads whatever Discord's own theme is (its
+   appearance can be fixed to dark or light, independent of Spectra's mode).
+   The :root:root:root prefix beats Discord's .theme-dark / .theme-light rules. */
+:root:root:root pre,
+:root:root:root pre code,
+:root:root:root [class*="codeContainer"],
+:root:root:root [class*="markup"] pre,
+:root:root:root [class*="markup"] code,
+:root:root:root code.inline,
+:root:root:root .hljs,
+:root:root:root code.hljs {
+  background: var(--spectra-code-bg) !important;
+  color: var(--spectra-code-fg) !important;
+  border-color: var(--spectra-code-border) !important;
+}
+:root:root:root pre code *,
+:root:root:root [class*="codeContainer"] code *,
+:root:root:root [class*="markup"] code *,
+:root:root:root .hljs span:not([class*="hljs-"]),
+:root:root:root .hljs .hljs-punctuation,
+:root:root:root .hljs .hljs-operator,
+:root:root:root .hljs .hljs-subst,
+:root:root:root .hljs .hljs-property,
+:root:root:root .hljs .hljs-char,
+:root:root:root .hljs .hljs-formula,
+:root:root:root .hljs .hljs-code,
+:root:root:root .hljs .hljs-emphasis,
+:root:root:root .hljs .hljs-strong,
+:root:root:root [class*="codeContainer"] code a-p {
+  color: var(--spectra-code-fg) !important;
+}
+:root:root:root .hljs .hljs-comment,
+:root:root:root .hljs .hljs-quote,
+:root:root:root [class*="codeContainer"] code a-c {
+  color: var(--spectra-hljs-comment) !important;
+}
+:root:root:root .hljs .hljs-keyword,
+:root:root:root .hljs .hljs-selector-tag,
+:root:root:root .hljs .hljs-doctag,
+:root:root:root [class*="codeContainer"] code a-k {
+  color: var(--spectra-hljs-keyword) !important;
+}
+:root:root:root .hljs .hljs-string,
+:root:root:root .hljs .hljs-regexp,
+:root:root:root .hljs .hljs-symbol,
+:root:root:root .hljs .hljs-bullet,
+:root:root:root [class*="codeContainer"] code a-s {
+  color: var(--spectra-hljs-string) !important;
+}
+:root:root:root .hljs .hljs-number,
+:root:root:root .hljs .hljs-literal {
+  color: var(--spectra-hljs-number) !important;
+}
+:root:root:root .hljs .hljs-title,
+:root:root:root .hljs .hljs-section,
+:root:root:root .hljs .hljs-function {
+  color: var(--spectra-hljs-title) !important;
+}
+:root:root:root .hljs .hljs-attr,
+:root:root:root .hljs .hljs-attribute,
+:root:root:root .hljs .hljs-type,
+:root:root:root .hljs .hljs-class .hljs-title {
+  color: var(--spectra-hljs-attr) !important;
+}
+:root:root:root .hljs .hljs-built_in,
+:root:root:root .hljs .hljs-builtin-name,
+:root:root:root .hljs .hljs-params,
+:root:root:root [class*="codeContainer"] code a-eb {
+  color: var(--spectra-hljs-built-in) !important;
+}
+:root:root:root .hljs .hljs-variable,
+:root:root:root .hljs .hljs-template-variable,
+:root:root:root .hljs .hljs-link,
+:root:root:root [class*="codeContainer"] code a-v {
+  color: var(--spectra-hljs-variable) !important;
+}
+:root:root:root .hljs .hljs-name,
+:root:root:root .hljs .hljs-tag,
+:root:root:root .hljs .hljs-selector-id,
+:root:root:root .hljs .hljs-selector-class {
+  color: var(--spectra-hljs-name) !important;
+}
+:root:root:root .hljs .hljs-meta {
+  color: var(--spectra-hljs-meta) !important;
+}
+:root:root:root .hljs .hljs-addition {
+  color: var(--spectra-hljs-addition) !important;
+}
+:root:root:root .hljs .hljs-deletion {
+  color: var(--spectra-hljs-deletion) !important;
+}

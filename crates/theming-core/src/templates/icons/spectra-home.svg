@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="{{icon-tile}}"/>
+  <rect x="8" y="8" width="112" height="112" rx="28" fill="none" stroke="{{icon-rim}}" stroke-width="2"/>
+  <g transform="translate(64 64) scale(0.64) translate(-64 -64)">
+    <path d="M26 72.1 L64 40.2 L102 72.1 V104 Q102 114 92 114 H75 V87 Q75 80 68 80 H60 Q53 80 53 87 V114 H36 Q26 114 26 104 Z" fill="{{icon-ink}}"/>
+    <path d="M14 60 L64 18 L114 60" fill="none" stroke="{{icon-accent}}" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

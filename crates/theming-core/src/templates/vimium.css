@@ -1,0 +1,170 @@
+/* Spectra's colours for Vimium in Zen, written by spectra-theming and
+ * loaded live by the Zen loader as a user sheet: a user !important beats
+ * Vimium's own CSS and your userDefinedLinkHintCss (both author sheets), so
+ * Vimium's settings stay as they are. Delete-safe: without this file the
+ * loader drops it and Vimium's (or your) look stands. */
+
+/* Link hints: in every page (Vimium-only class names). */
+div.internal-vimium-hint-marker.vimiumHintMarker {
+  background: {{primary}} !important;
+  border: 1px solid {{primary}} !important;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3) !important;
+}
+
+div.internal-vimium-hint-marker.vimiumHintMarker span {
+  color: {{onPrimary}} !important;
+  text-shadow: none !important;
+}
+
+/* Typed characters: dimmed, not a second accent (on the accent, the
+ * secondary colour barely shows). */
+div.internal-vimium-hint-marker.vimiumHintMarker > .matchingCharacter {
+  color: color-mix(in srgb, {{onPrimary}} 45%, {{primary}}) !important;
+}
+
+div.internal-vimium-hint-marker.vimiumActiveHintMarker {
+  background: {{tertiary}} !important;
+  border-color: {{tertiary}} !important;
+}
+
+div.internal-vimium-hint-marker.vimiumActiveHintMarker span {
+  color: {{onTertiary}} !important;
+}
+
+div.internal-vimium-input-hint {
+  background-color: color-mix(in srgb, {{primary}} 25%, transparent) !important;
+  border-color: {{primary}} !important;
+}
+
+div.internal-vimium-selected-input-hint {
+  background-color: color-mix(in srgb, {{error}} 25%, transparent) !important;
+  border-color: {{error}} !important;
+}
+
+div.vimium-highlighted-frame {
+  border-color: {{primary}} !important;
+}
+
+div.vimium-flash {
+  box-shadow: 0 0 4px 2px {{primary}} !important;
+}
+
+body.vimium-find-mode ::selection {
+  background: {{tertiary}} !important;
+  color: {{onTertiary}} !important;
+}
+
+/* The Vomnibar and the HUD: Vimium's own pages, in iframes. The Vomnibar's
+ * frame covers the page below the bar, so these documents stay transparent
+ * and set no colour scheme, since Firefox paints a frame whose scheme differs from
+ * its embedder's (Vimium's iframe follows the browser's) opaque. Every
+ * colour that shows is set below instead. */
+@-moz-document regexp("moz-extension://[^/]+/pages/(vomnibar|hud)_page\\.html.*") {
+  :root,
+  body {
+    background: transparent !important;
+  }
+
+  #vomnibar {
+    background: {{surfaceContainer}} !important;
+    color: {{onSurface}} !important;
+    border: 1px solid {{outlineVariant}} !important;
+  }
+
+  /* Every layer a row sits on: custom CSS (Catppuccin's) paints the list and
+   * the search area themselves, so the #vomnibar colour alone would only
+   * show behind the selected row. */
+  #vomnibar-search-area,
+  #vomnibar ul,
+  #vomnibar li {
+    background: {{surfaceContainer}} !important;
+  }
+
+  #vomnibar-search-area {
+    border-bottom: 1px solid {{outlineVariant}} !important;
+  }
+
+  #vomnibar ul {
+    border-color: {{outlineVariant}} !important;
+  }
+
+  ::selection {
+    background: {{primary}} !important;
+    color: {{onPrimary}} !important;
+  }
+
+  #vomnibar input {
+    background: {{surfaceContainerHigh}} !important;
+    color: {{onSurface}} !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    caret-color: {{primary}} !important;
+  }
+
+  #vomnibar input::selection {
+    background: {{primary}} !important;
+    color: {{onPrimary}} !important;
+  }
+
+  #vomnibar li {
+    border-bottom: 1px solid {{outlineVariant}} !important;
+    color: {{onSurface}} !important;
+  }
+
+  #vomnibar li em,
+  #vomnibar li .title {
+    color: {{onSurface}} !important;
+  }
+
+  #vomnibar li .url {
+    color: {{primary}} !important;
+  }
+
+  #vomnibar li .source,
+  #vomnibar li .relevancy {
+    color: {{onSurfaceVariant}} !important;
+  }
+
+  #vomnibar li .match,
+  #vomnibar li em .match,
+  #vomnibar li .title .match {
+    color: {{tertiary}} !important;
+  }
+
+  #vomnibar li:hover {
+    background: {{surfaceContainerHigh}} !important;
+  }
+
+  #vomnibar li.selected {
+    background: {{primaryContainer}} !important;
+  }
+
+  #vomnibar li.selected,
+  #vomnibar li.selected em,
+  #vomnibar li.selected .title,
+  #vomnibar li.selected .url,
+  #vomnibar li.selected .source,
+  #vomnibar li.selected .match {
+    color: {{onPrimaryContainer}} !important;
+  }
+
+  #hud-container {
+    background: {{surfaceContainer}} !important;
+    color: {{onSurface}} !important;
+    border: 1px solid {{outlineVariant}} !important;
+  }
+
+  #search-area,
+  #hud {
+    color: {{onSurface}} !important;
+  }
+
+  #hud.hud-find {
+    background: {{surfaceContainerHigh}} !important;
+    border-color: {{outlineVariant}} !important;
+  }
+
+  span#hud-match-count {
+    color: {{onSurfaceVariant}} !important;
+  }
+}

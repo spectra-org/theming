@@ -1,0 +1,161 @@
+/* Test fixture: Stylix's generated userContent (Catppuccin Macchiato). */
+/* Common variables affecting all pages */
+@-moz-document url-prefix("about:") {
+  :root {
+    --in-content-page-color: #cad3f5 !important;
+    --color-accent-primary: #8aadf4 !important;
+    --color-accent-primary-hover: #8aadf4 !important;
+    --color-accent-primary-active: #8aadf4 !important;
+    background-color: #24273aFF !important;
+    --in-content-page-background: #24273aFF !important;
+    --background-color-canvas: #24273aFF !important;
+  }
+
+  input {
+    background-color: #494d64FF !important;
+  }
+}
+
+/* Variables and styles specific to about:newtab and about:home */
+@-moz-document url("about:newtab"), url("about:home") {
+
+  :root {
+    --newtab-background-color: #24273aFF !important;
+    --newtab-background-color-secondary: #494d64FF !important;
+    --newtab-element-hover-color: #494d64 !important;
+    --newtab-text-primary-color: #cad3f5 !important;
+    --newtab-wordmark-color: #cad3f5 !important;
+    --newtab-primary-action-background: #8aadf4FF !important;
+  }
+
+  .icon {
+    color: #8aadf4 !important;
+  }
+
+  .search-wrapper .logo-and-wordmark .logo {
+    display: inline-block !important;
+    height: 82px !important;
+    width: 82px !important;
+    background-size: 82px !important;
+  }
+
+  @media (max-width: 609px) {
+    .search-wrapper .logo-and-wordmark .logo {
+      background-size: 64px !important;
+      height: 64px !important;
+      width: 64px !important;
+    }
+  }
+
+  .card-outer:is(:hover, :focus, .active):not(.placeholder) .card-title {
+    color: #8aadf4 !important;
+  }
+
+  .top-site-outer .search-topsite {
+    background-color: #8aadf4FF !important;
+  }
+
+  .compact-cards .card-outer .card-context .card-context-icon.icon-download {
+    fill: #a6da95 !important;
+  }
+}
+
+/* Variables and styles specific to about:preferences */
+@-moz-document url-prefix("about:preferences") {
+  :root {
+    --zen-colors-tertiary: #363a4fFF !important;
+    --in-content-text-color: #cad3f5 !important;
+    --link-color: #8aadf4 !important;
+    --link-color-hover: #8aadf4 !important;
+    --zen-colors-primary: #494d64FF !important;
+    --in-content-box-background: #494d64FF !important;
+    --zen-primary-color: #8aadf4FF !important;
+  }
+
+  groupbox , moz-card{
+    background-color: #24273aFF !important;
+  }
+
+  button,
+  groupbox menulist {
+    background-color: #494d64 !important;
+    color: #cad3f5 !important;
+  }
+
+  .main-content {
+    background-color: #24273aFF !important;
+  }
+
+  .identity-color-blue {
+    --identity-tab-color: #8aadf4 !important;
+    --identity-icon-color: #8aadf4 !important;
+  }
+
+  .identity-color-turquoise {
+    --identity-tab-color: #8bd5ca !important;
+    --identity-icon-color: #8bd5ca !important;
+  }
+
+  .identity-color-green {
+    --identity-tab-color: #a6da95 !important;
+    --identity-icon-color: #a6da95 !important;
+  }
+
+  .identity-color-yellow {
+    --identity-tab-color: #eed49f !important;
+    --identity-icon-color: #eed49f !important;
+  }
+
+  .identity-color-orange {
+    --identity-tab-color: #f5a97f !important;
+    --identity-icon-color: #f5a97f !important;
+  }
+
+  .identity-color-red {
+    --identity-tab-color: #ed8796 !important;
+    --identity-icon-color: #ed8796 !important;
+  }
+
+  .identity-color-pink {
+    --identity-tab-color: #c6a0f6 !important;
+    --identity-icon-color: #c6a0f6 !important;
+  }
+
+  .identity-color-purple {
+    --identity-tab-color: #f0c6c6 !important;
+    --identity-icon-color: #f0c6c6 !important;
+  }
+}
+
+/* Variables and styles specific to about:addons */
+@-moz-document url-prefix("about:addons") {
+  :root {
+    --zen-dark-color-mix-base: #363a4fFF !important;
+    --background-color-box: #24273aFF !important;
+  }
+}
+
+/* Variables and styles specific to about:protections */
+@-moz-document url-prefix("about:protections") {
+  :root {
+    --zen-primary-color: #24273aFF !important;
+    --social-color: #c6a0f6 !important;
+    --coockie-color: #8aadf4 !important;
+    --fingerprinter-color: #eed49f !important;
+    --cryptominer-color: #f0c6c6 !important;
+    --tracker-color: #a6da95 !important;
+    --in-content-primary-button-background-hover: #6e738dFF !important;
+    --in-content-primary-button-text-color-hover: #cad3f5 !important;
+    --in-content-primary-button-background: #6e738dFF !important;
+    --in-content-primary-button-text-color: #cad3f5 !important;
+  }
+
+  .card {
+    background-color: #494d64FF !important;
+  }
+}
+
+::selection {
+  background-color: #494d64 !important;
+  color: #cad3f5 !important;
+}

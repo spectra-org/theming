@@ -1,0 +1,11 @@
+{
+    "manifest_version": 2,
+    "name": "Spectra scheme probe",
+    "version": "1.0",
+    "description": "Test only: reports its background page's prefers-color-scheme, as Dark Reader's system automation reads it.",
+    "browser_specific_settings": {
+        "gecko": { "id": "scheme-probe@spectra.test" }
+    },
+    "permissions": ["<all_urls>"],
+    "background": { "scripts": ["background.js"] }
+}

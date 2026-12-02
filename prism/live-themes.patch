@@ -1,0 +1,113 @@
+diff -ru a/launcher/ui/themes/ThemeManager.cpp b/launcher/ui/themes/ThemeManager.cpp
+--- a/launcher/ui/themes/ThemeManager.cpp
++++ b/launcher/ui/themes/ThemeManager.cpp
+@@ -21,10 +21,12 @@
+ #include <QApplication>
+ #include <QDir>
+ #include <QDirIterator>
++#include <QFileSystemWatcher>
+ #include <QIcon>
+ #include <QImageReader>
+ #include <QStyle>
+ #include <QStyleFactory>
++#include <QTimer>
+ #include "Exception.h"
+ #include "ui/themes/BrightTheme.h"
+ #include "ui/themes/CatPack.h"
+@@ -49,6 +51,7 @@
+ 
+     initializeThemes();
+     initializeCatPacks();
++    watchThemeFolder();
+ }
+ 
+ ThemeManager::~ThemeManager()
+@@ -352,6 +355,60 @@
+     }
+ }
+ 
++// Custom themes follow their files: when the current theme's folder changes
++// (an app rewriting its theme.json), it is read again and applied, live.
++void ThemeManager::watchThemeFolder()
++{
++    if (!m_themeWatcher) {
++        m_themeWatcher = new QFileSystemWatcher(qApp);
++        m_themeReload = new QTimer(qApp);
++        m_themeReload->setSingleShot(true);
++        m_themeReload->setInterval(150);
++        auto later = [this] { m_themeReload->start(); };
++        QObject::connect(m_themeWatcher, &QFileSystemWatcher::directoryChanged, m_themeReload, later);
++        QObject::connect(m_themeWatcher, &QFileSystemWatcher::fileChanged, m_themeReload, later);
++        QObject::connect(m_themeReload, &QTimer::timeout, m_themeReload, [this] { reloadCurrentTheme(); });
++    }
++    // A file replaced by a rename is no longer watched: start over each time.
++    if (!m_themeWatcher->directories().isEmpty())
++        m_themeWatcher->removePaths(m_themeWatcher->directories());
++    if (!m_themeWatcher->files().isEmpty())
++        m_themeWatcher->removePaths(m_themeWatcher->files());
++    QStringList paths{ m_applicationThemeFolder.absolutePath() };
++    QDirIterator directoryIterator(m_applicationThemeFolder.path(), QDir::Dirs | QDir::NoDotAndDotDot);
++    while (directoryIterator.hasNext()) {
++        QDir dir(directoryIterator.next());
++        paths << dir.absolutePath();
++        QFileInfo themeJson(dir.absoluteFilePath("theme.json"));
++        if (themeJson.exists())
++            paths << themeJson.absoluteFilePath();
++    }
++    m_themeWatcher->addPaths(paths);
++}
++
++void ThemeManager::reloadCurrentTheme()
++{
++    watchThemeFolder();
++    const QString current = APPLICATION->settings()->get("ApplicationTheme").toString();
++    if (current.isEmpty())
++        return;
++    QFileInfo themeJson(QDir(m_applicationThemeFolder.absoluteFilePath(current)).absoluteFilePath("theme.json"));
++    if (!themeJson.isFile())
++        return;
++    auto theme = std::make_unique<CustomTheme>(getTheme("dark"), themeJson, true);
++    if (theme->id() != current)
++        return;
++    themeDebugLog() << "Theme files changed, reloading" << current;
++    auto it = m_themes.find(current);
++    if (it == m_themes.end()) {
++        addTheme(std::move(theme));
++    } else {
++        m_replacedThemes.push_back(std::move(it->second));
++        it->second = std::move(theme);
++    }
++    setApplicationTheme(current);
++}
++
+ void ThemeManager::refresh()
+ {
+     m_themes.clear();
+diff -ru a/launcher/ui/themes/ThemeManager.h b/launcher/ui/themes/ThemeManager.h
+--- a/launcher/ui/themes/ThemeManager.h
++++ b/launcher/ui/themes/ThemeManager.h
+@@ -22,6 +22,10 @@
+ #include <QLoggingCategory>
+ #include <QString>
+ #include <memory>
++#include <vector>
++
++class QFileSystemWatcher;
++class QTimer;
+ 
+ #include "IconTheme.h"
+ #include "ui/themes/CatPack.h"
+@@ -70,6 +74,13 @@
+     QPalette m_defaultPalette;
+     QString m_defaultStyle;
+     LogColors m_logColors;
++    QFileSystemWatcher* m_themeWatcher = nullptr;
++    QTimer* m_themeReload = nullptr;
++    // Replaced themes stay alive: menus keep pointers to them.
++    std::vector<std::unique_ptr<ITheme>> m_replacedThemes;
++
++    void watchThemeFolder();
++    void reloadCurrentTheme();
+ 
+     void initializeThemes();
+     void initializeCatPacks();

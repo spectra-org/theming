@@ -1,0 +1,341 @@
+/* spectra-mode: {{mode}} */
+/* Spectra's colours for Signal Desktop, written by spectra-theming and
+ * inserted live by the Electron loader (electron). The rules are
+ * CalfMoon's Catppuccin theme for Signal (MIT, CalfMoon,
+ * https://github.com/CalfMoon/signal-desktop, themes/catppuccin-macchiato.css
+ * at 658cb18) with its colours named (the shipped scheme gives its exact
+ * colours) and every selector under `:root .<mode>-theme`: only while
+ * Signal's own theme (the class on <body>; "System" follows Spectra's mode
+ * through the first line, which the loader reads) matches Spectra's mode, as its text colours are its own and a light
+ * surface under dark-theme text is unreadable; and more specific than a
+ * build with the same rules built in (inserted sheets come before the
+ * page's own). Without this file Signal shows its own (built-in) look. */
+/*
+ _   _               ____
+| \ | | __ ___   __ | __ )  __ _ _ __ ___
+|  \| |/ _` \ \ / / |  _ \ / _` | '__/ __|
+| |\  | (_| |\ V /  | |_) | (_| | |  \__ \
+|_| \_|\__,_| \_/   |____/ \__,_|_|  |___/
+*/
+
+/* left most bar */
+:root .{{mode}}-theme .NavTabs {
+  background-color: {{ctp-mantle}} !important;
+}
+
+:root .{{mode}}-theme .NavTabs__ItemButton:hover {
+  background-color: {{ctp-surface0}} !important;
+}
+
+:root .{{mode}}-theme .NavTabs__Item[aria-selected="true"] > span > .NavTabs__ItemButton {
+  background-color: {{ctp-surface1}} !important;
+}
+
+/* buttons in qr and link section of personal user profile */
+:root .{{mode}}-theme .UsernameLinkModalBody__actions__save,
+:root .{{mode}}-theme .UsernameLinkModalBody__actions__color {
+  background-color: {{ctp-surface1}} !important;
+}
+
+/* second to left bar */
+:root .{{mode}}-theme .NavSidebar {
+  background-color: {{ctp-mantle}} !important;
+}
+
+/* view archive button when clicking on ... */
+:root .{{mode}}-theme .ContextMenu__popper--single-item {
+  background-color: {{ctp-surface0}} !important;
+}
+
+:root .{{mode}}-theme .module-conversation-list__item--contact-or-conversation--is-selected {
+  background-color: {{ctp-surface1}} !important;
+}
+
+/* no archived chat text */
+:root .{{mode}}-theme .module-left-pane__archive-helper-text {
+  background-color: {{ctp-surface0}} !important;
+}
+
+:root .{{mode}}-theme .module-conversation-list__item--contact-or-conversation:hover,
+:root .{{mode}}-theme .module-conversation-list__item--contact-or-conversation:focus,
+:root .{{mode}}-theme .module-conversation-list__item--archive-button:hover,
+:root .{{mode}}-theme .module-conversation-list__item--archive-button:focus {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/*
+ _   _                        ____
+| | | | ___  _ __ ___   ___  |  _ \ __ _  __ _  ___
+| |_| |/ _ \| '_ ` _ \ / _ \ | |_) / _` |/ _` |/ _ \
+|  _  | (_) | | | | | |  __/ |  __/ (_| | (_| |  __/
+|_| |_|\___/|_| |_| |_|\___| |_|   \__,_|\__, |\___|
+                                         |___/
+*/
+
+:root .{{mode}}-theme .Inbox__no-conversation-open {
+  background-color: {{ctp-base}} !important;
+}
+
+/*
+ _____         _   _                  _
+|_   _|____  _| |_(_)_ __   __ _     / \   _ __ ___  __ _
+  | |/ _ \ \/ / __| | '_ \ / _` |   / _ \ | '__/ _ \/ _` |
+  | |  __/>  <| |_| | | | | (_| |  / ___ \| | |  __/ (_| |
+  |_|\___/_/\_\\__|_|_| |_|\__, | /_/   \_\_|  \___|\__,_|
+                           |___/
+*/
+
+/* the bar at the top containing your contact name */
+:root .{{mode}}-theme .module-ConversationHeader {
+  background-color: {{ctp-crust}} !important;
+}
+
+/* call, search, etc button present at conversation header */
+:root .{{mode}}-theme .module-ConversationHeader__button:hover,
+:root .{{mode}}-theme .module-ConversationHeader__button:focus {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* ... menu at conversation header */
+:root .{{mode}}-theme .react-contextmenu {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* ... menu hover */
+:root .{{mode}}-theme .react-contextmenu-item--selected {
+  background-color: {{ctp-surface1}} !important;
+}
+
+/* the vm player that appears at top */
+:root .{{mode}}-theme .MiniPlayer {
+  background-color: {{ctp-surface1}} !important;
+}
+
+/* conversation area */
+:root .{{mode}}-theme .module-timeline {
+  background-color: {{ctp-base}} !important;
+}
+
+/* messages */
+:root .{{mode}}-theme .module-message__container--incoming {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* replying box */
+:root .{{mode}}-theme .module-quote--incoming > .module-quote__primary,
+:root .{{mode}}-theme .module-quote--incoming > .module-quote__icon-container {
+  background-color: {{ctp-surface1}} !important;
+  border: 0px !important;
+}
+
+/* call again button */
+:root .{{mode}}-theme .module-Button--system-message {
+  background-color: {{ctp-surface1}} !important;
+  color: {{ctp-text}} !important;
+}
+
+/* the area where you write message, attach file, send vm, etc. */
+:root .{{mode}}-theme .CompositionArea {
+  background-color: {{ctp-crust}} !important;
+}
+
+/* the actual typing box */
+:root .{{mode}}-theme .module-composition-input__input {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* the today or yesterday thing that appears when you scroll up */
+:root .{{mode}}-theme .TimelineDateHeader--floating {
+  background-color: {{ctp-surface0}} !important;
+}
+
+:root .{{mode}}-theme .TimelineFloatingHeader__spinner-container {
+  background-color: {{ctp-surface0}} !important;
+}
+
+:root .{{mode}}-theme .ScrollDownButton {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/*
+  ____      _ _ _                  _
+ / ___|__ _| | (_)_ __   __ _     / \   _ __ ___  __ _
+| |   / _` | | | | '_ \ / _` |   / _ \ | '__/ _ \/ _` |
+| |__| (_| | | | | | | | (_| |  / ___ \| | |  __/ (_| |
+ \____\__,_|_|_|_|_| |_|\__, | /_/   \_\_|  \___|\__,_|
+                        |___/
+*/
+
+/* background when contact isn't selected */
+:root .{{mode}}-theme .CallsTab__EmptyState {
+  background-color: {{ctp-base}} !important;
+}
+
+/* background when contact is selected */
+:root .{{mode}}-theme .CallsTab__ConversationCallDetails {
+  background-color: {{ctp-base}} !important;
+}
+
+/* contact list sidebar item */
+:root .{{mode}}-theme .CallsList__ItemTile:hover {
+  background-color: {{ctp-surface0}} !important;
+}
+
+:root .{{mode}}-theme .CallsList__ItemTile[aria-selected="true"] {
+  background-color: {{ctp-surface1}} !important;
+}
+
+:root .{{mode}}-theme .CallsNewCall_ItemActionButton {
+  background-color: {{ctp-surface2}} !important;
+}
+
+/*
+ ____  _                        _
+/ ___|| |_ ___  _ __ _   _     / \   _ __ ___  __ _
+\___ \| __/ _ \| '__| | | |   / _ \ | '__/ _ \/ _` |
+ ___) | || (_) | |  | |_| |  / ___ \| | |  __/ (_| |
+|____/ \__\___/|_|   \__, | /_/   \_\_|  \___|\__,_|
+                     |___/
+*/
+
+:root .{{mode}}-theme .Stories__placeholder {
+  background-color: {{ctp-base}} !important;
+}
+
+/*
+ _   _                 ____             __ _ _
+| | | |___  ___ _ __  |  _ \ _ __ ___  / _(_) | ___
+| | | / __|/ _ \ '__| | |_) | '__/ _ \| |_| | |/ _ \
+| |_| \__ \  __/ |    |  __/| | | (_) |  _| | |  __/
+ \___/|___/\___|_|    |_|   |_|  \___/|_| |_|_|\___|
+*/
+
+/* background of user details panel */
+:root .{{mode}}-theme .ConversationPanel,
+:root .{{mode}}-theme .ConversationPanel__header {
+  background-color: {{ctp-base}} !important;
+}
+
+/* disappering message timer */
+:root .{{mode}}-theme .module-select > select {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* nickname, chatcolor, add to group and other button */
+:root .{{mode}}-theme .ConversationDetails-panel-row__root--button:hover {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* nickname edit menu*/
+:root .{{mode}}-theme .Input__container {
+  background-color: {{ctp-surface0}} !important;
+  border-color: {{ctp-overlay2}} !important;
+}
+
+/* add to group button background color */
+:root .{{mode}}-theme .ConversationDetails-groups__add-to-group-icon {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* the user profile, signal connection and safety number popup */
+:root .{{mode}}-theme .module-Modal {
+  background-color: {{ctp-base}} !important;
+}
+
+/* mark as varified or clear verification button */
+:root .{{mode}}-theme .module-SafetyNumberViewer__button > button {
+  background-color: {{ctp-surface1}} !important;
+}
+
+/*
+           _
+ _ __ ___ (_)___  ___
+| '_ ` _ \| / __|/ __|
+| | | | | | \__ \ (__
+|_| |_| |_|_|___/\___|
+*/
+
+/* background when viewing image */
+:root .{{mode}}-theme .Lightbox__animated {
+  background-color: {{ctp-base}} !important;
+}
+
+/* many of the buttons */
+:root .{{mode}}-theme .module-Button {
+  background-color: {{ctp-surface1}} !important;
+  color: {{ctp-text}} !important;
+}
+
+:root .{{mode}}-theme .module-Button:hover {
+  background-color: {{ctp-surface0}} !important;
+  color: {{ctp-text}} !important;
+}
+
+/*
+ ____       _   _   _
+/ ___|  ___| |_| |_(_)_ __   __ _ ___
+\___ \ / _ \ __| __| | '_ \ / _` / __|
+ ___) |  __/ |_| |_| | | | | (_| \__ \
+|____/ \___|\__|\__|_|_| |_|\__, |___/
+                            |___/
+*/
+
+/* side pannel of settings */
+:root .{{mode}}-theme .Preferences__page-selector {
+  background-color: {{ctp-crust}} !important;
+}
+
+/* main settings pannel */
+:root .{{mode}}-theme .Preferences__settings-pane {
+  background-color: {{ctp-base}} !important;
+}
+
+/* page selector selected background */
+:root .{{mode}}-theme .Preferences__button--selected {
+  background-color: {{ctp-surface1}} !important;
+}
+
+:root .{{mode}}-theme .Preferences__button:focus {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* language and chat color button */
+:root .{{mode}}-theme .Preferences__control--clickable:hover {
+  background-color: {{ctp-surface0}} !important;
+}
+
+:root .{{mode}}-theme .module-Button--secondary--destructive {
+  color: {{ctp-red}} !important;
+}
+
+/*
+  ____      _ _
+ / ___|__ _| | |
+| |   / _` | | |
+| |__| (_| | | |
+ \____\__,_|_|_|
+*/
+
+:root .{{mode}}-theme .module-calling__container {
+  background-color: {{ctp-base}} !important;
+}
+
+/* cancel and settings button */
+:root .{{mode}}-theme .CallSettingsButton__Button {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* the bar at the bottom during calls */
+:root .{{mode}}-theme .CallControls {
+  background-color: {{ctp-surface0}} !important;
+}
+
+/* mike and camera button */
+:root .{{mode}}-theme .CallingButton__icon {
+  background-color: {{ctp-surface2}} !important;
+}
+
+/* your pfp box during call */
+:root .{{mode}}-theme .module-calling__background {
+  background-color: {{ctp-surface0}} !important;
+}

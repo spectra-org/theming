@@ -1,0 +1,33 @@
+[package]
+name = "spectra-theming"
+version = "0.5.3"
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "spectra-theming"
+path = "src/main.rs"
+
+# The theming service: watches theme.json, renders the targets into
+# its own directory, reloads the apps; `off` and `revert` undo it all.
+# Builds on spectra-theming-core and the kit; the kit runtime and zbus only
+# for the gtk target's settings portal, on a thread of its own.
+[dependencies]
+anyhow = "1.0.104"
+serde_json = "1.0.154"
+sha2 = "0.10.9"
+rustix = { version = "1", features = ["process"] }
+spectra-rt = { git = "https://github.com/spectra-org/kit", tag = "v0.3.0" }
+spectra-servicekit = { git = "https://github.com/spectra-org/kit", tag = "v0.3.0", default-features = false }
+spectra-theme-file = { git = "https://github.com/spectra-org/kit", tag = "v0.3.0" }
+spectra-theming-core = { path = "../theming-core" }
+# The features the other zbus users ask for: one zbus build for all.
+zbus = { version = "6.1.0", default-features = false, features = [
+  "default-rt",
+  "service",
+  "p2p",
+  "proxy",
+] }
+
+[dev-dependencies]
+tempfile = "3.27.0"

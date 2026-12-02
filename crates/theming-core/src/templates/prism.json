@@ -1,0 +1,29 @@
+{
+    "name": "Spectra",
+    "widgets": "Fusion",
+    "colors": {
+        "AlternateBase": "{{ctp-base}}",
+        "Base": "{{ctp-mantle}}",
+        "BrightText": "{{ctp-subtext1}}",
+        "Button": "{{ctp-surface0}}",
+        "ButtonText": "{{ctp-text}}",
+        "Highlight": "{{ctp-lavender}}",
+        "HighlightedText": "{{ctp-base}}",
+        "Link": "{{ctp-lavender}}",
+        "Text": "{{ctp-text}}",
+        "ToolTipBase": "{{ctp-surface0}}",
+        "ToolTipText": "{{ctp-text}}",
+        "Window": "{{ctp-base}}",
+        "WindowText": "{{ctp-subtext1}}",
+        "fadeAmount": 0.5,
+        "fadeColor": "{{ctp-overlay0}}"
+    },
+    "logColors": {
+        "Launcher": "{{ctp-mauve}}",
+        "Error": "{{ctp-red}}",
+        "Warning": "{{ctp-yellow}}",
+        "Debug": "{{ctp-green}}",
+        "FatalHighlight": "{{ctp-red}}",
+        "Fatal": "{{ctp-mantle}}"
+    }
+}

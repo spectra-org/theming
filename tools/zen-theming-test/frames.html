@@ -1,0 +1,34 @@
+<!doctype html><html><head><style>
+:root { color-scheme: light dark; }
+body { margin: 0; background: Canvas; color: CanvasText; }
+</style></head><body><p>parent</p>
+<iframe id="srcdoc" srcdoc="<!doctype html><style>p{color:rgb(1,1,1)}@media (prefers-color-scheme: dark){p{color:rgb(2,2,2)}}</style><p>x</p>"></iframe>
+<iframe id="src" src="/inner"></iframe>
+<iframe id="blank" src="about:blank"></iframe>
+<iframe id="own" src="/inner" style="color-scheme: dark"></iframe>
+<script>
+// A mail-like frame: srcdoc, a same-origin src, and about:blank written by
+// document.write (Proton's way). Each reports whether its own document sees
+// prefers-color-scheme: dark, from its @media rule and from matchMedia.
+const b = document.getElementById("blank").contentDocument;
+b.open();
+b.write("<!doctype html><style>p{color:rgb(1,1,1)}@media (prefers-color-scheme: dark){p{color:rgb(2,2,2)}}</style><p>x</p>");
+b.close();
+const seen = (id) => {
+  const w = document.getElementById(id).contentWindow;
+  try {
+    const p = w.document.querySelector("p");
+    if (!p) return "none";
+    const media = w.getComputedStyle(p).color === "rgb(2, 2, 2)" ? "dark" : "light";
+    return (w.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light") + "/" + media;
+  } catch (e) { return "err"; }
+};
+setInterval(() => {
+  const r = {
+    host: location.host,
+    parent: matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light",
+    srcdoc: seen("srcdoc"), src: seen("src"), blank: seen("blank"), own: seen("own"),
+  };
+  fetch("/report?" + encodeURIComponent(JSON.stringify(r))).catch(() => {});
+}, 300);
+</script></body></html>

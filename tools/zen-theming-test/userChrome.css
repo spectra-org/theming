@@ -1,0 +1,195 @@
+/* Test fixture: your generated userChrome (Stylix Catppuccin Macchiato) with your own rules on var(--spectra-…, <Stylix>). */
+/* clarify unloaded tabs */
+.tabbrowser-tab[pending="true"] {
+  opacity: 0.5 !important;
+}
+
+/* transparent browser */
+#zen-browser-background {
+  opacity: 0.8 !important;
+}
+.browser-toolbox-background {
+  background: transparent !important;
+}
+
+/* hide titlebar buttons */
+.titlebar-close {
+  display: none !important;
+}
+
+/* urlbar */
+.urlbar-input-container {
+  background-color: var(--spectra-base02, #494d64) !important;
+  opacity: 0.8 !important;
+}
+
+/* active tab text: zen renamed --tab-selected-textcolor to --tab-text-color-selected */
+.tabbrowser-tab[selected] {
+  --tab-text-color-selected: var(--spectra-base05, #cad3f5) !important;
+}
+
+/* zen-theme.css outranks a plain :root override of these in unsynced/private windows */
+:root[zen-unsynced-window='true'],
+:root[zen-private-window='true'] {
+  --zen-primary-color: var(--spectra-base0D, #8aadf4) !important;
+  --toolbox-textcolor: var(--spectra-base05, #cad3f5) !important;
+}
+
+/* new tab button text + icon fill (excluded from the normal .toolbarbutton-1 rule) */
+#tabs-newtab-button,
+#vertical-tabs-newtab-button {
+  color: var(--spectra-base05, #cad3f5) !important;
+  --toolbarbutton-icon-fill: var(--spectra-base05, #cad3f5) !important;
+}
+
+:root {
+  --zen-colors-primary: #494d64 !important;
+  --zen-primary-color: #8aadf4 !important;
+  --zen-colors-secondary: #494d64 !important;
+  --zen-colors-tertiary: #363a4f !important;
+  --zen-colors-border: #8aadf4 !important;
+  --toolbarbutton-icon-fill: #8aadf4 !important;
+  --lwt-text-color: #cad3f5 !important;
+  --toolbar-field-color: #cad3f5 !important;
+  --tab-selected-textcolor: #cad3f5 !important;
+  --toolbar-field-focus-color: #cad3f5 !important;
+  --toolbar-color: #cad3f5 !important;
+  --newtab-text-primary-color: #cad3f5 !important;
+  --arrowpanel-color: #cad3f5 !important;
+  --arrowpanel-background: #24273a !important;
+  --sidebar-text-color: #cad3f5 !important;
+  --lwt-sidebar-text-color: #cad3f5 !important;
+  --lwt-sidebar-background-color: #24273aFF !important;
+  --toolbar-bgcolor: #494d64FF !important;
+  --newtab-background-color: #24273aFF !important;
+  --zen-themed-toolbar-bg: #24273aFF !important;
+  --zen-main-browser-background: #24273aFF !important;
+  --toolbox-bgcolor-inactive: #363a4fFF !important;
+  --zen-themed-toolbar-bg-transparent: #363a4fFF !important;
+}
+
+zen-workspace {
+  --toolbox-textcolor: #cad3f5 !important;
+}
+
+#permissions-granted-icon {
+  color: #cad3f5 !important;
+}
+
+#historySwipeAnimationPreviousArrow,#historySwipeAnimationNextArrow {
+  --swipe-nav-icon-primary-color: #8aadf4 !important;
+  --swipe-nav-icon-accent-color: #24273a !important;
+}
+
+#sidebar-box {
+  background-color: #24273aFF !important;
+}
+
+.sidebar-placesTree {
+  background-color: #24273aFF !important;
+}
+
+#zen-workspaces-button {
+  background-color: #24273aFF !important;
+}
+
+.urlbar-background {
+  background-color: #494d64 !important;
+}
+
+.content-shortcuts {
+  background-color: #24273aFF !important;
+  border-color: #8aadf4 !important;
+}
+
+.urlbarView-url {
+  color: #8aadf4 !important;
+}
+
+#urlbar-input::selection {
+  background-color: #8aadf4 !important;
+  color: #24273a !important;
+}
+
+#zenEditBookmarkPanelFaviconContainer {
+  background-color: #24273a !important;
+}
+
+#zen-media-controls-toolbar {
+  & #zen-media-progress-bar {
+    &::-moz-range-track {
+      background-color: #494d64FF !important;
+    }
+  }
+}
+
+toolbar .toolbarbutton-1 {
+  &:not([disabled]) {
+    &:is([open], [checked])
+      > :is(
+        .toolbarbutton-icon,
+        .toolbarbutton-text,
+        .toolbarbutton-badge-stack
+      ) {
+      fill: #24273a;
+    }
+  }
+}
+
+.identity-color-blue {
+  --identity-tab-color: #8aadf4 !important;
+  --identity-icon-color: #8aadf4 !important;
+}
+
+.identity-color-turquoise {
+  --identity-tab-color: #8bd5ca !important;
+  --identity-icon-color: #8bd5ca !important;
+}
+
+.identity-color-green {
+  --identity-tab-color: #a6da95 !important;
+  --identity-icon-color: #a6da95 !important;
+}
+
+.identity-color-yellow {
+  --identity-tab-color: #eed49f !important;
+  --identity-icon-color: #eed49f !important;
+}
+
+.identity-color-orange {
+  --identity-tab-color: #f5a97f !important;
+  --identity-icon-color: #f5a97f !important;
+}
+
+.identity-color-red {
+  --identity-tab-color: #ed8796 !important;
+  --identity-icon-color: #ed8796 !important;
+}
+
+.identity-color-pink {
+  --identity-tab-color: #c6a0f6 !important;
+  --identity-icon-color: #c6a0f6 !important;
+}
+
+.identity-color-purple {
+  --identity-tab-color: #f0c6c6 !important;
+  --identity-icon-color: #f0c6c6 !important;
+}
+
+#zen-toolbar-background {
+  --zen-main-browser-background-toolbar: #24273a !important;
+}
+
+#commonDialog {
+  background-color: #24273aFF !important;
+}
+
+#zen-browser-background {
+  --zen-main-browser-background: #24273aFF !important;
+}
+
+menu,
+menuitem,
+menupopup {
+  color: #cad3f5 !important;
+}

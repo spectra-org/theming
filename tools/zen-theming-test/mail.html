@@ -1,0 +1,83 @@
+<!doctype html><html><head><style>
+body { background: rgb(30, 30, 30); margin: 0; }
+.bg-norm { background-color: rgb(255, 255, 255); }
+.message-content { padding: 16px 20px; }
+.message-content:not(.plain) .message-iframe iframe { color-scheme: light; }
+</style></head><body><div class="message-content bg-norm"><div class="message-iframe">
+<iframe id="f0" src="about:blank" sandbox="allow-same-origin allow-popups" data-testid="content-iframe"></iframe>
+<iframe id="f1" src="about:blank" sandbox="allow-same-origin allow-popups"></iframe>
+<iframe id="f2" src="about:blank" sandbox="allow-same-origin allow-popups"></iframe>
+</div></div><script>
+// Proton Mail's message view (ProtonMail/WebClients, packages/mail-renderer):
+// each body is written into an about:blank iframe with document.write, under
+// div#proton-root; Catppuccin's proton style sets the iframe light. Mails:
+// dark text on white, plain text (Proton's class, no colours), no colours.
+const frames = [0, 1, 2].map((i) => document.getElementById("f" + i));
+const bodies = [
+  '<table style="background-color: #ffffff"><tr><td id="t" style="color: #222222">Hello</td></tr></table><p>no colours</p><img id="img" alt="">',
+  '<p id="t">plain text, no colours</p>',
+  '<p id="t">no colours at all</p>',
+];
+const classes = ["", ' class="proton-plain-text"', ""];
+frames.forEach((f, i) => {
+  const d = f.contentDocument;
+  d.open();
+  d.write('<!DOCTYPE html><html><head></head><body><div id="proton-root"' + classes[i] + '><div>' + bodies[i] + '</div></div></body></html>');
+  d.close();
+});
+const parse = (c) => (c.match(/[\d.]+/g) || []).map(Number);
+const opaque = (c) => { const v = parse(c); return v.length === 3 || v[3] > 0; };
+const lum = (c) => {
+  const l = c.map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+  return 0.2126 * l[0] + 0.7152 * l[1] + 0.0722 * l[2];
+};
+// What the user sees: the colour through the root's feColorMatrix, if any.
+function seen(c, filter) {
+  const m = (filter.match(/values='([^']+)'/) || [])[1];
+  const rgb = parse(c).slice(0, 3);
+  if (!m) return rgb;
+  const v = m.split(" ").map(Number);
+  return [0, 1, 2].map((r) => Math.max(0, Math.min(255, v[r * 5] * rgb[0] + v[r * 5 + 1] * rgb[1] + v[r * 5 + 2] * rgb[2] + 255 * v[r * 5 + 4])));
+}
+function mailReport(f) {
+  const w = f.contentWindow, d = f.contentDocument;
+  const css = (el, p) => w.getComputedStyle(el).getPropertyValue(p).trim();
+  const root = d.getElementById("proton-root");
+  const filter = css(root, "filter");
+  const t = d.getElementById("t");
+  let bg = null;
+  for (let e = t; e && e !== d.body && !bg; e = e.parentElement) {
+    if (root.contains(e) && opaque(css(e, "background-color"))) bg = seen(css(e, "background-color"), filter);
+  }
+  const frameBg = getComputedStyle(f).backgroundColor;
+  const canvas = [css(d.body, "background-color"), css(d.documentElement, "background-color"), frameBg].find(opaque);
+  const page = canvas ? parse(canvas).slice(0, 3) : [255, 255, 255];
+  bg = bg || page;
+  const fg = seen(css(t, "color"), filter);
+  const [a, b] = [lum(fg), lum(bg)].sort((x, y) => y - x);
+  return {
+    filter: filter.includes("feColorMatrix") ? "palette" : filter,
+    ratio: (a + 0.05) / (b + 0.05),
+    white: page.every((v) => v > 240) || (opaque(frameBg) && parse(frameBg).slice(0, 3).every((v) => v > 240)),
+    bg: css(d.body, "background-color"),
+    img: d.getElementById("img") ? css(d.getElementById("img"), "filter") : "",
+  };
+}
+const wrapWhite = () => parse(getComputedStyle(document.querySelector(".message-content")).backgroundColor).slice(0, 3).every((v) => v > 240);
+setInterval(() => {
+  const ms = frames.map(mailReport);
+  const f = frames[0];
+  const r = {
+    host: location.host,
+    frameUrl: f.contentDocument.URL,
+    frameScheme: getComputedStyle(f).colorScheme,
+    mailBg: ms[0].bg,
+    rootFilter: ms[0].filter,
+    imgFilter: ms[0].img,
+    whiteEdge: ms.some((m) => m.white) || wrapWhite() ? "yes" : "no",
+    readable: ms.every((m) => m.ratio >= 4.5) ? "yes" : "no",
+    ratios: ms.map((m) => m.ratio.toFixed(1)).join(" "),
+  };
+  fetch("/report?" + encodeURIComponent(JSON.stringify(r))).catch(() => {});
+}, 300);
+</script></body></html>

@@ -1,0 +1,19 @@
+[package]
+name = "spectra-theming-core"
+version = "0.5.3"
+edition.workspace = true
+license.workspace = true
+
+# Theme targets: config, the built-in targets, the template engine and
+# the manifest. No I/O beyond reading the config; no runtime.
+[dependencies]
+anyhow = "1.0.104"
+schemars = "1.2.3"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.154"
+spectra-servicekit = { git = "https://github.com/spectra-org/kit", tag = "v0.3.0", default-features = false }
+spectra-theme-file = { git = "https://github.com/spectra-org/kit", tag = "v0.3.0" }
+
+[dev-dependencies]
+tempfile = "3.27.0"
+toml = "1.1.8"

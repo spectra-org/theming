@@ -1,0 +1,40 @@
+# lsd in the terminal's palette (its defaults are fixed 256-colour greens and
+# creams): kitty's live palette (Spectra's theme) recolours it. 0-15 only.
+user: 3
+group: 6
+permission:
+    read: 2
+    write: 3
+    exec: 1
+    exec-sticky: 5
+    no-access: 8
+    octal: 6
+    acl: 6
+    context: 6
+date:
+    hour-old: 2
+    day-old: 6
+    older: 4
+size:
+    none: 8
+    small: 2
+    medium: 3
+    large: 1
+inode:
+    valid: 5
+    invalid: 8
+links:
+    valid: 5
+    invalid: 8
+tree-edge: 8
+git-status:
+    default: 8
+    unmodified: 8
+    ignored: 8
+    new-in-index: 2
+    new-in-workdir: 2
+    typechange: 3
+    deleted: 1
+    renamed: 2
+    modified: 3
+    conflicted: 1

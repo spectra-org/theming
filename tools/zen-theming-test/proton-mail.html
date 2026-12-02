@@ -1,0 +1,35 @@
+<!doctype html><html><head><style>
+:root { color-scheme: light dark; }
+body { margin: 0; background: Canvas; }
+</style></head><body><div class="message-content bg-norm"><div class="message-iframe">
+<iframe id="a" src="about:blank"></iframe>
+<iframe id="b" src="about:blank"></iframe>
+</div></div><script>
+// Proton's way (mail-renderer): each mail written into an about:blank iframe
+// under div#proton-root. a: a newsletter with its own light design and its own
+// dark-mode CSS; b: a mail that sets no colours.
+const bodies = {
+  a: '<style>@media (prefers-color-scheme: dark){ td { background-color: rgb(0, 0, 0) !important; } }</style>' +
+     '<table><tr><td id="t" style="background-color: rgb(255, 255, 255); color: rgb(34, 34, 34)">Hello</td></tr></table>',
+  b: '<p id="t">no colours</p>',
+};
+for (const id of ["a", "b"]) {
+  const d = document.getElementById(id).contentDocument;
+  d.open();
+  d.write('<!DOCTYPE html><html><head></head><body><div id="proton-root"><div>' + bodies[id] + '</div></div></body></html>');
+  d.close();
+}
+const seen = (id) => {
+  const w = document.getElementById(id).contentWindow;
+  const t = w.document.getElementById("t");
+  const cs = w.getComputedStyle(t);
+  const body = w.getComputedStyle(w.document.body);
+  return {
+    dark: w.matchMedia("(prefers-color-scheme: dark)").matches,
+    bg: cs.backgroundColor, text: cs.color, pageBg: body.backgroundColor,
+  };
+};
+setInterval(() => {
+  fetch("/report?" + encodeURIComponent(JSON.stringify({ host: location.host, a: seen("a"), b: seen("b") }))).catch(() => {});
+}, 300);
+</script></body></html>

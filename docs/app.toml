@@ -1,0 +1,100 @@
+# The docs site's Apps page of the theming app (147): how it runs and which
+# programs it recolours. Facts from the code; keep it short.
+module = "spectra-theming"
+alone = "Follows a theme.json of your own (`theme`)"
+shell_adds = "Follows the shell's colours and wallpaper live"
+
+standalone = [
+  "It follows a theme.json: Spectra's by default. Without the shell, point `theme` at a theme.json of your own.",
+  "Pick the programs with `programs.spectra.theming.apps` (none by default); `spectra-theming off` gives every program its own colours back, `revert` removes everything it wrote.",
+]
+with_shell = [
+  "Every program follows the shell's scheme, and the wallpaper's colours when the scheme comes from the wallpaper, live while you preview wallpapers.",
+  "Zen also recolours this site with the `spectra-docs` web style.",
+]
+accounts = []
+
+[services]
+columns = ["Program", "Target", "How it updates"]
+rows = [
+  [
+    "kitty",
+    "`kitty`",
+    "Reloads live",
+  ],
+  [
+    "btop",
+    "`btop`",
+    "Reloads live",
+  ],
+  [
+    "tmux",
+    "`tmux`",
+    "Reloads live",
+  ],
+  [
+    "fish (and starship with your template)",
+    "`fish`, `starship`",
+    "At the next prompt",
+  ],
+  [
+    "Neovim",
+    "`nvim`",
+    "Reloads live",
+  ],
+  [
+    "Obsidian",
+    "`obsidian`",
+    "Live, a snippet in each vault you add",
+  ],
+  [
+    "Hyprland",
+    "`hyprland`",
+    "Live",
+  ],
+  [
+    "GTK apps",
+    "`gtk`",
+    "Live for GTK 4.20+ (needs the NixOS part)",
+  ],
+  [
+    "Qt apps (Kvantum), dconf",
+    "`kvantum`, `dconf`",
+    "At the app's start; experimental",
+  ],
+  [
+    "Spectra's app icons",
+    "`icons`",
+    "With the colours",
+  ],
+  [
+    "Zen and web pages",
+    "`zen`, `zen-web`, `vimium`",
+    "Live (Catppuccin userstyles for the sites you pick)",
+  ],
+  [
+    "qutebrowser",
+    "`qutebrowser`",
+    "Live",
+  ],
+  [
+    "Vesktop (Discord)",
+    "`vesktop`",
+    "Live",
+  ],
+  [
+    "Signal, Element, Teams",
+    "`signal`, `element`, `teams`",
+    "Live, with the patched package",
+  ],
+  [
+    "Prism Launcher",
+    "`prism`",
+    "Live with the patched package",
+  ],
+  [
+    "Other tools (base16)",
+    "`palette`",
+    "A palette file; yazi, bat, delta, fzf, atuin and lsd follow the terminal",
+  ],
+]

@@ -1,0 +1,7 @@
+/* spectra-mode: {{mode}} */
+/* Spectra's light/dark for teams-for-linux, written by spectra-theming and
+ * read by the Electron loader (electron): the first line sets
+ * Electron's nativeTheme.themeSource, which teams-for-linux's
+ * `appearance.followSystemTheme` hands to Teams' own theme. No colours:
+ * Electron reads no settings portal, so this is its only live route. Without
+ * this file Teams follows GTK 3's look at its start again. */

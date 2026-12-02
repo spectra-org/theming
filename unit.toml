@@ -1,0 +1,159 @@
+# The unit's facts (126): what it is, its tier, its decisions and its live test.
+kind = "app"
+tier = "stable"
+what = "Other apps follow Spectra's colours live (kitty, btop, tmux, Hyprland, GTK, Zen, Signal...), fully revertable."
+decisions = [116, 124, 131, 132, 133]
+options = ["programs.spectra.theming"]
+config = "theming.toml or config.toml [theming]"
+live = [
+  "cargo test -p spectra-theming -p spectra-theming-core (a revert test per target, the whole-home snapshot)",
+  "spectra-theming render --theme <a theme.json> --out <temp dir> kitty btop gtk: renders without reloading anything",
+  "look at the rendered files; for a live serve only own targets with a harmless reload, or tmux with TMUX_TMPDIR on a temp dir and HYPRLAND_INSTANCE_SIGNATURE unset",
+]
+
+# Risk per target and per loader or patch a target needs (126); mirrors
+# spectra_theming_core::risk::PARTS (a test keeps them the same). High risk =
+# code inside another app: experimental.
+[[parts]]
+name = "kitty"
+risk = "low"
+tier = "stable"
+what = "kitty's documented colour include"
+
+[[parts]]
+name = "tmux"
+risk = "low"
+tier = "stable"
+what = "tmux options, ANSI palette by default"
+
+[[parts]]
+name = "btop"
+risk = "low"
+tier = "stable"
+what = "btop's theme file"
+
+[[parts]]
+name = "fish"
+risk = "low"
+tier = "stable"
+what = "fish colour variables, ANSI by default"
+
+[[parts]]
+name = "starship"
+risk = "low"
+tier = "stable"
+what = "starship palette, ANSI by default"
+
+[[parts]]
+name = "gtk"
+risk = "low"
+tier = "stable"
+what = "an @import in gtk.css; live reload needs gtk-portal"
+
+[[parts]]
+name = "obsidian"
+risk = "low"
+tier = "stable"
+what = "an Obsidian CSS snippet"
+
+[[parts]]
+name = "prism"
+risk = "low"
+tier = "stable"
+what = "Prism's theme file; live reload needs the patch"
+
+[[parts]]
+name = "hyprland"
+risk = "low"
+tier = "stable"
+what = "Hyprland colour variables"
+
+[[parts]]
+name = "vesktop"
+risk = "medium"
+tier = "stable"
+what = "Discord's CSS variables and class names"
+
+[[parts]]
+name = "signal"
+risk = "medium"
+tier = "stable"
+what = "Signal's CSS variables (needs electron-loader)"
+
+[[parts]]
+name = "element"
+risk = "medium"
+tier = "stable"
+what = "Element's CSS variables (needs electron-loader)"
+
+[[parts]]
+name = "teams"
+risk = "low"
+tier = "stable"
+what = "teams-for-linux light/dark only (needs electron-loader)"
+
+[[parts]]
+name = "zen"
+risk = "medium"
+tier = "stable"
+what = "Zen's chrome CSS (needs zen-loader)"
+
+[[parts]]
+name = "zen-web"
+risk = "medium"
+tier = "stable"
+what = "Catppuccin userstyles' selectors (needs zen-loader)"
+
+[[parts]]
+name = "vimium"
+risk = "medium"
+tier = "stable"
+what = "Vimium's selectors (needs zen-loader)"
+
+[[parts]]
+name = "nvim"
+risk = "medium"
+tier = "stable"
+what = "Catppuccin for Neovim's internals"
+
+[[parts]]
+name = "qutebrowser"
+risk = "high"
+tier = "experimental"
+what = "a hook sourced into config.py"
+
+[[parts]]
+name = "zen-loader"
+risk = "high"
+tier = "experimental"
+what = "a privileged autoconfig script inside Zen"
+
+[[parts]]
+name = "electron-loader"
+risk = "high"
+tier = "experimental"
+what = "a loader patched into Signal's and Element's app.asar"
+
+[[parts]]
+name = "prism-patch"
+risk = "high"
+tier = "experimental"
+what = "a source patch of Prism Launcher"
+
+[[parts]]
+name = "gtk-portal"
+risk = "high"
+tier = "experimental"
+what = "Spectra as the Settings portal, nudging GTK to re-read"
+
+[[parts]]
+name = "dconf"
+risk = "high"
+tier = "experimental"
+what = "writes two of your dconf keys (put back by off and revert)"
+
+[[parts]]
+name = "kvantum"
+risk = "high"
+tier = "experimental"
+what = "a theme folder in Kvantum's config; Qt apps read it at their start only"

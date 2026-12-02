@@ -1,0 +1,21 @@
+# Atuin in the terminal's palette: kitty's live palette (Spectra's theme)
+# recolours it. Indices as the kitty target sets them: 4 = base0D, 20 = base04.
+[theme]
+name = "spectra"
+
+[colors]
+Base = "@ansi_(7)"
+Title = "@ansi_(4)"
+Important = "@ansi_(5)"
+Guidance = "@ansi_(6)"
+Annotation = "@ansi_(20)"
+Muted = "@ansi_(8)"
+AlertInfo = "@ansi_(2)"
+AlertWarn = "@ansi_(3)"
+AlertError = "@ansi_(1)"
+SyntaxCommand = "@ansi_(4)"
+SyntaxFlag = "@ansi_(3)"
+SyntaxString = "@ansi_(2)"
+SyntaxVariable = "@ansi_(5)"
+SyntaxOperator = "@ansi_(6)"
+SyntaxComment = "@ansi_(8)"

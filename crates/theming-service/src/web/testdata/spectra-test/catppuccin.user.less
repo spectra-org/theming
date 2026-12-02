@@ -1,0 +1,43 @@
+/* ==UserStyle==
+@name Spectra test Catppuccin
+@namespace spectra.test
+@version 1
+@description A userstyle built like catppuccin/userstyles' (MIT) for the zen-web tests
+@license MIT
+@preprocessor less
+@var select lightFlavor "Light Flavor" ["latte:Latte*", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha"]
+@var select darkFlavor "Dark Flavor" ["latte:Latte", "frappe:Frappé", "macchiato:Macchiato", "mocha:Mocha*"]
+@var select accentColor "Accent" ["rosewater:Rosewater", "mauve:Mauve*", "blue:Blue"]
+@var checkbox styleLinks "Style links" 1
+==/UserStyle== */
+
+@import "https://userstyles.catppuccin.com/lib/std/v1.less";
+
+@-moz-document domain("spectra.test") {
+  :root {
+    @media (prefers-color-scheme: light) {
+      #catppuccin(@lightFlavor);
+    }
+    @media (prefers-color-scheme: dark) {
+      #catppuccin(@darkFlavor);
+    }
+  }
+
+  #catppuccin(@flavor) {
+    #lib.palette();
+    #lib.defaults();
+
+    --bg: @base;
+    --fg: @text;
+    --accent: @accent;
+
+    .icon {
+      filter: @blue-filter;
+    }
+    & when (@styleLinks = 1) {
+      a {
+        color: darken(@accent, 10%);
+      }
+    }
+  }
+}
