@@ -1,5 +1,6 @@
-# The docs site's Apps page of the theming app (147): how it runs and which
-# programs it recolours. Facts from the code; keep it short.
+# The docs site's page of the theming app (147; Configure › Other programs, as
+# it has no window): how it runs and which programs it recolours. Facts from
+# the code; keep it short.
 module = "spectra-theming"
 alone = "Follows a theme.json of your own (`theme`)"
 shell_adds = "Follows the shell's colours and wallpaper live"

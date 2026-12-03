@@ -1,9 +1,10 @@
 +++
-title = "Theming"
+title = "Other programs"
 icon = "format_paint"
-kind = "app"
+kind = "tool"
+group = "Colours and wallpaper"
 file = "theming"
-order = 50
+order = 95
 +++
 
 Other programs follow Spectra's colours live: kitty, btop, tmux, Hyprland, GTK,
