@@ -1,4 +1,9 @@
 # Changelog
+## 0.5.4 - 2026-12-03
+
+### Changes
+- ci: a pushed v<x.y.z> tag becomes a GitHub Release with its changelog section (shell 152) (4fdab77)
+
 ## 0.5.3 - 2026-12-02
 
 ### Changes

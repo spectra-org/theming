@@ -738,7 +738,7 @@ dependencies = [
 
 [[package]]
 name = "spectra-theming"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "anyhow",
  "rustix",
@@ -754,7 +754,7 @@ dependencies = [
 
 [[package]]
 name = "spectra-theming-core"
-version = "0.5.3"
+version = "0.5.4"
 dependencies = [
  "anyhow",
  "schemars",
