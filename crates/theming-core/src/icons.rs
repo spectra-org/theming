@@ -19,7 +19,7 @@ pub const DIR: &str = "share/icons/hicolor/scalable/apps";
 /// Icon name → template. The names are the packaged icons' (the desktop
 /// entries' `Icon=`); `spectra-browser` is the extension's toolbar icon,
 /// read by its native host.
-pub const ICONS: [(&str, &str); 5] = [
+pub const ICONS: [(&str, &str); 6] = [
     (
         "spectra-music",
         include_str!("templates/icons/spectra-music.svg"),
@@ -35,6 +35,10 @@ pub const ICONS: [(&str, &str); 5] = [
     (
         "spectra-calendar",
         include_str!("templates/icons/spectra-calendar.svg"),
+    ),
+    (
+        "spectra-files",
+        include_str!("templates/icons/spectra-files.svg"),
     ),
     (
         "spectra-browser",

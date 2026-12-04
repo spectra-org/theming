@@ -84,6 +84,7 @@ fn icon_paths_are_the_public_contract() {
             "share/icons/hicolor/scalable/apps/spectra-home.svg",
             "share/icons/hicolor/scalable/apps/spectra-vault.svg",
             "share/icons/hicolor/scalable/apps/spectra-calendar.svg",
+            "share/icons/hicolor/scalable/apps/spectra-files.svg",
             "share/icons/hicolor/scalable/apps/spectra-browser.svg",
         ]
     );
