@@ -1,4 +1,9 @@
 # Changelog
+## 0.5.5 - 2026-12-05
+
+### Changes
+- icons: Spectra Files' icon as a template (shell decision 159) (6f2c113)
+
 ## 0.5.4 - 2026-12-03
 
 ### Changes
