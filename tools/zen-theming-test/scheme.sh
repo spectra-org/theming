@@ -46,10 +46,10 @@ mkdir -p "$t/home" "$t/state"
 cp -rs "$gre" "$t/gre"
 chmod -R u+w "$t/gre"
 for f in zen zen-bin; do cp --remove-destination "$gre/$f" "$t/gre/$f"; done
-install -D -m 644 "$repo/apps/theming/zen/autoconfig.js" "$t/gre/defaults/pref/spectra-theming.js"
+install -D -m 644 "$repo/zen/autoconfig.js" "$t/gre/defaults/pref/spectra-theming.js"
 rm -f "$t/gre/spectra-theming.cfg"
 sed -e "s|@file@|$t/zen.css|" -e "s|@web@|$t/zen-web.css|" -e "s|@vimium@|$t/vimium.css|" \
-    "$repo/apps/theming/zen/loader.js" >"$t/gre/spectra-theming.cfg"
+    "$repo/zen/loader.js" >"$t/gre/spectra-theming.cfg"
 sed "s|\"$wrapped\"|\"$t/gre/zen\"|" "$launcher" >"$t/zen"
 chmod +x "$t/zen"
 port=${PORT:-18574}

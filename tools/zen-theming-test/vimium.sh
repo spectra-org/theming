@@ -61,12 +61,12 @@ cp "$xpi" "$t/profile/extensions/{d7742d87-e61d-4b78-b8a1-b469842139fa}.xpi"
 cp -rs "$gre" "$t/gre"
 chmod -R u+w "$t/gre"
 for f in zen zen-bin; do cp --remove-destination "$gre/$f" "$t/gre/$f"; done
-install -D -m 644 "$repo/apps/theming/zen/autoconfig.js" "$t/gre/defaults/pref/spectra-theming.js"
+install -D -m 644 "$repo/zen/autoconfig.js" "$t/gre/defaults/pref/spectra-theming.js"
 # A Zen built with the loader links its own copy here.
 rm -f "$t/gre/spectra-theming.cfg"
 sed -e "s|@file@|$state/theming/zen.css|" -e "s|@web@|$state/theming/zen-web.css|" \
     -e "s|@vimium@|$state/theming/vimium.css|" \
-    "$repo/apps/theming/zen/loader.js" >"$t/gre/spectra-theming.cfg"
+    "$repo/zen/loader.js" >"$t/gre/spectra-theming.cfg"
 sed "s|\"$wrapped\"|\"$t/gre/zen\"|" "$launcher" >"$t/zen"
 chmod +x "$t/zen"
 port=${PORT:-18574}

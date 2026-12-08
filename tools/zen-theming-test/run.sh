@@ -51,11 +51,11 @@ cp -rs "$gre" "$t/gre"
 chmod -R u+w "$t/gre"
 for f in zen zen-bin; do cp --remove-destination "$gre/$f" "$t/gre/$f"; done
 css="$t/state/spectra/theming/zen.css"
-install -D -m 644 "$repo/apps/theming/zen/autoconfig.js" "$t/gre/defaults/pref/spectra-theming.js"
+install -D -m 644 "$repo/zen/autoconfig.js" "$t/gre/defaults/pref/spectra-theming.js"
 # A Zen built with the loader links its own copy here.
 rm -f "$t/gre/spectra-theming.cfg"
 {
-    sed "s|@file@|$css|" "$repo/apps/theming/zen/loader.js"
+    sed "s|@file@|$css|" "$repo/zen/loader.js"
     sed "s|@out@|$t/probe.json|" "$here/probe.js"
     cat "$here/contrast.js"
     sed "s|@dir@|$t|" "$here/audit.js"

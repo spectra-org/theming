@@ -38,7 +38,7 @@ if [ -z "$pkg" ]; then
 fi
 userstyles=${2:-}
 if [ -z "$userstyles" ]; then
-    rev=$(sed -n 's/.*rev = "\(.*\)";/\1/p' "$repo/apps/theming/nix/userstyles.nix")
+    rev=$(sed -n 's/.*rev = "\(.*\)";/\1/p' "$repo/nix/userstyles.nix")
     userstyles=$(nix flake prefetch --json "github:catppuccin/userstyles/$rev" |
         node -e 'process.stdout.write(JSON.parse(require("fs").readFileSync(0)).storePath)')
 fi
@@ -60,7 +60,7 @@ state="$t/state/spectra"
 mkdir -p "$t/home" "$state" "$t/profile" "$t/u/styles"
 # The pinned lib, the test style in place of a real site's.
 ln -s "$userstyles/lib" "$t/u/lib"
-cp -r "$repo/apps/theming/crates/theming-service/src/web/testdata/spectra-test" "$t/u/styles/"
+cp -r "$repo/crates/theming-service/src/web/testdata/spectra-test" "$t/u/styles/"
 # Under the name "proton" it gets the mail-body rules, for its own sites (spectra.test).
 cp -r "$t/u/styles/spectra-test" "$t/u/styles/proton"
 cat >"$t/theming.toml" <<EOF
@@ -73,11 +73,11 @@ EOF
 cp -rs "$gre" "$t/gre"
 chmod -R u+w "$t/gre"
 for f in zen zen-bin; do cp --remove-destination "$gre/$f" "$t/gre/$f"; done
-install -D -m 644 "$repo/apps/theming/zen/autoconfig.js" "$t/gre/defaults/pref/spectra-theming.js"
+install -D -m 644 "$repo/zen/autoconfig.js" "$t/gre/defaults/pref/spectra-theming.js"
 # A Zen built with the loader links its own copy here.
 rm -f "$t/gre/spectra-theming.cfg"
 sed -e "s|@file@|$state/theming/zen.css|" -e "s|@web@|$state/theming/zen-web.css|" \
-    "$repo/apps/theming/zen/loader.js" >"$t/gre/spectra-theming.cfg"
+    "$repo/zen/loader.js" >"$t/gre/spectra-theming.cfg"
 sed "s|\"$wrapped\"|\"$t/gre/zen\"|" "$launcher" >"$t/zen"
 chmod +x "$t/zen"
 port=${PORT:-18573}
