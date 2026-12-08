@@ -117,7 +117,7 @@ expect "Spectra's zen.css" spectraBase0D='#ff8800' sheets=1 zenPrimary='#ff8800'
     prefsNavBg='rgba(0, 0, 0, 0)' prefsNavSelBg='rgb(66, 79, 114)' prefsNavSelColor='rgb(202, 211, 245)' \
     prefsButtonBg='rgb(17, 34, 51)' addonsBg='rgb(1, 2, 3)' addonsZenPrimary='#ff8800' \
     addonsNavSelBg='rgb(66, 79, 114)' addonsNavSelColor='rgb(202, 211, 245)'
-expect "dark: chrome contrast" ctrIcons=ok ctrEssentials=ok ctrWorkspaces=ok
+expect "dark: chrome contrast" ctrGlance=ok ctrIcons=ok ctrEssentials=ok ctrWorkspaces=ok
 sed 's/#ff8800/#00aa55/g' "$css" >"$css.tmp"
 mv "$css.tmp" "$css"
 expect "changed live" spectraBase0D='#00aa55' sheets=1 zenPrimary='#00aa55' \
@@ -127,7 +127,7 @@ expect "deleted: Stylix again" "${stylix[@]}"
 # Light Spectra over Zen's own (dark) scheme: no white on white.
 (cd "$repo" && cargo run -q -p spectra-theming -- render --theme "$here/theme-light.json" --out "$t/render-light" zen)
 cp "$t/render-light/zen.css" "$css"
-expect "light: chrome contrast" spectraBase0D='#1e66f5' ctrIcons=ok ctrEssentials=ok ctrWorkspaces=ok
+expect "light: chrome contrast" spectraBase0D='#1e66f5' ctrGlance=ok ctrIcons=ok ctrEssentials=ok ctrWorkspaces=ok
 
 # Contrast audits (audit.js): every visible text and icon of the settings and
 # add-ons pages and of the menus and panels, light and dark Spectra over Zen's
@@ -150,7 +150,7 @@ audit() {
 # A light scheme from a wallpaper (Material roles), as Spectra makes them.
 (cd "$repo" && cargo run -q -p spectra-theming -- render --theme "$here/theme-wallpaper-light.json" --out "$t/render-wall" zen)
 cp "$t/render-wall/zen.css" "$css"
-expect "light from a wallpaper" spectraBase0D='#136682'
+expect "light from a wallpaper" spectraBase0D='#136682' ctrGlance=ok
 audit light-on-dark-zen 0
 audit light-on-light-zen 1
 cp "$t/render/zen.css" "$css"

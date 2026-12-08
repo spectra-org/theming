@@ -87,7 +87,20 @@
                 return rs.length === 0 ? "none" : Math.min(...rs) >= 3 ? "ok" : "low:" + Math.min(...rs).toFixed(1) + els.filter(e => e).map(e => win.getComputedStyle(e)[prop]).join("/");
             };
             const q = s => Array.from(doc.querySelectorAll(s));
+            // Glance's side buttons, from Zen's own template: icon against the
+            // button's fill, not base00 (Zen draws them inverted).
+            if (!win.spectraGlance) {
+                const t = doc.getElementById("zen-glance-sidebar-template");
+                win.spectraGlance = t ? doc.getElementById("browser").appendChild(t.content.querySelector(".zen-glance-sidebar-container").cloneNode(true)) : null;
+            }
+            const glance = win.spectraGlance ? Array.from(win.spectraGlance.querySelectorAll(".zen-glance-sidebar-open, .zen-glance-sidebar-split")) : [];
+            const glanceRs = glance.map(b => {
+                const s = win.getComputedStyle(b.querySelector(".toolbarbutton-icon") || b);
+                const fg = s.fill.startsWith("rgb") || s.fill.startsWith("color(") ? s.fill : s.color;
+                return ratio(fg, win.getComputedStyle(b).backgroundColor);
+            });
             return {
+                ctrGlance: glanceRs.length === 0 ? "none" : Math.min(...glanceRs) >= 3 ? "ok" : "low:" + Math.min(...glanceRs).toFixed(1),
                 ctrIcons: grade(q("#back-button .toolbarbutton-icon, #reload-button .toolbarbutton-icon, #PanelUI-menu-button .toolbarbutton-icon"), "fill"),
                 ctrEssentials: grade([win.spectraEss], "color"),
                 ctrWorkspaces: grade(q(".zen-workspace-button, #zen-workspaces-button .toolbarbutton-text, .zen-current-workspace-indicator-icon"), "color")

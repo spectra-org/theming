@@ -191,6 +191,20 @@
       }
     }
 
+    /* Glance's side buttons (close, expand, split): Zen draws them inverted
+     * (near-black on a light scheme) with the accent icon, so a light theme
+     * gave dim icons on dark circles. The close confirm keeps Zen's red. */
+    .zen-glance-sidebar-container toolbarbutton:not([waitconfirmation]) {
+      background: {{base02}} !important;
+      color: {{base05}} !important;
+      fill: {{base05}} !important;
+      --toolbarbutton-icon-fill: {{base05}} !important;
+
+      &:hover {
+        background: {{base03}} !important;
+      }
+    }
+
     .identity-color-blue {
       --identity-tab-color: {{base0D}} !important;
       --identity-icon-color: {{base0D}} !important;
