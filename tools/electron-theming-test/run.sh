@@ -49,7 +49,16 @@ launcher=$(find "$pkg/bin" -maxdepth 1 \( -type f -o -type l \) | head -n1)
 t=$(mktemp -d "${TMPDIR:-/tmp}/et.XXXX")
 pid= xpid=
 cleanup() {
-    [ -z "$pid" ] || kill "$pid" 2>/dev/null || true
+    # The app runs in its own process group (setsid). Its helpers (zygote,
+    # renderers) are not our children, so wait until the group is gone before rm.
+    if [ -n "$pid" ]; then
+        kill -- -"$pid" 2>/dev/null || true
+        for _ in $(seq 50); do
+            kill -0 -- -"$pid" 2>/dev/null || break
+            sleep 0.2
+        done
+        kill -9 -- -"$pid" 2>/dev/null || true
+    fi
     [ -z "$xpid" ] || kill "$xpid" 2>/dev/null || true
     wait 2>/dev/null || true
     if [ -n "${KEEP:-}" ]; then echo "kept $t"; else rm -r -- "$t"; fi
@@ -83,7 +92,7 @@ env -i HOME="$t/home" PATH="$PATH" LANG=C.UTF-8 DISPLAY="$XVFB_DISPLAY" \
     DBUS_SESSION_BUS_ADDRESS="$DBUS_SESSION_BUS_ADDRESS" XDG_RUNTIME_DIR="$t/run" \
     XDG_STATE_HOME="$t/state" XDG_CONFIG_HOME="$t/config" XDG_CACHE_HOME="$t/cache" \
     ELECTRON_DISABLE_SANDBOX=1 SPECTRA_PROBE="$probe" SPECTRA_PROBE_JS="${SPECTRA_PROBE_JS:-}" \
-    "$t/launch" --no-sandbox --disable-gpu --password-store=basic >"$t/app.log" 2>&1 &
+    setsid "$t/launch" --no-sandbox --disable-gpu --password-store=basic >"$t/app.log" 2>&1 &
 pid=$!
 
 # wait_for <what> <grep -E pattern on one page's line> [seconds]
