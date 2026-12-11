@@ -93,18 +93,18 @@
         ]
       },
       "locked": {
-        "lastModified": 1796239624,
-        "narHash": "sha256-Orl3PiTNFPwhKs2mbDB5OBcn42qqK7cz0Q1KbzfyAjE=",
-        "ref": "refs/tags/v0.3.0",
-        "rev": "07c319991b331d5310abb2fbde07c07239b5d0bf",
-        "revCount": 1,
+        "lastModified": 1796965200,
+        "narHash": "sha256-bheStsMOKl551loHMK7EVXiVnB4xNiFbk/+T39aAMBQ=",
+        "ref": "master",
+        "rev": "fc668defa8f3a6d8379f05f49e922592f20d96dd",
+        "revCount": 30,
         "type": "git",
         "url": "https://github.com/spectra-org/kit"
       },
       "original": {
-        "ref": "refs/tags/v0.3.0",
         "type": "git",
-        "url": "https://github.com/spectra-org/kit"
+        "url": "https://github.com/spectra-org/kit",
+        "ref": "master"
       }
     },
     "nixpkgs": {

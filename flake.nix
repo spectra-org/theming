@@ -22,8 +22,9 @@
             inputs.nixpkgs.follows = "nixpkgs";
         };
         # The other Spectra repos, at their tags (tools/workspace overrides them).
+        # Between releases: the kit's master branch, as in the Cargo dependencies.
         kit = {
-            url = "git+https://github.com/spectra-org/kit?ref=refs/tags/v0.3.0";
+            url = "git+https://github.com/spectra-org/kit?ref=master";
             inputs = {
                 nixpkgs.follows = "nixpkgs";
                 flake-parts.follows = "flake-parts";
