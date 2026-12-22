@@ -44,11 +44,12 @@
     # dependency that Cargo.lock has (an unused patch would change the lock).
     locked = map (p: p.name) (lib.importTOML ../Cargo.lock).package;
     patches = toml.generate "cargo-config.toml" {
-        patch = lib.mapAttrs' (repo: dir:
-            lib.nameValuePair "${org}/${repo}" (lib.listToAttrs (lib.filter (c: lib.elem c.name locked)
-                (map (m: lib.nameValuePair (nameOf "${dir}" m) {path = "${dir}/${m}";})
-                    (lib.importTOML "${dir}/Cargo.toml").workspace.members))))
-        spectraDeps;
+        patch =
+            lib.mapAttrs' (repo: dir:
+                lib.nameValuePair "${org}/${repo}" (lib.listToAttrs (lib.filter (c: lib.elem c.name locked)
+                    (map (m: lib.nameValuePair (nameOf "${dir}" m) {path = "${dir}/${m}";})
+                        (lib.importTOML "${dir}/Cargo.toml").workspace.members))))
+            spectraDeps;
     };
     # The lock with the dependencies' git sources dropped: a patched crate has none.
     lock = let

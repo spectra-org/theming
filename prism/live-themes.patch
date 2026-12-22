@@ -1,20 +1,22 @@
 diff -ru a/launcher/ui/themes/ThemeManager.cpp b/launcher/ui/themes/ThemeManager.cpp
---- a/launcher/ui/themes/ThemeManager.cpp
-+++ b/launcher/ui/themes/ThemeManager.cpp
-@@ -21,10 +21,12 @@
+--- a/launcher/ui/themes/ThemeManager.cpp	2026-12-22 14:09:20.071759419 +0100
++++ b/launcher/ui/themes/ThemeManager.cpp	2026-12-22 14:09:20.072860404 +0100
+@@ -20,11 +20,14 @@
+ 
  #include <QApplication>
  #include <QDir>
- #include <QDirIterator>
++#include <QDirIterator>
+ #include <QDirListing>
 +#include <QFileSystemWatcher>
  #include <QIcon>
  #include <QImageReader>
  #include <QStyle>
  #include <QStyleFactory>
 +#include <QTimer>
- #include "Exception.h"
+ #include "Result.h"
  #include "ui/themes/BrightTheme.h"
  #include "ui/themes/CatPack.h"
-@@ -49,6 +51,7 @@
+@@ -53,6 +56,7 @@
  
      initializeThemes();
      initializeCatPacks();
@@ -22,7 +24,7 @@ diff -ru a/launcher/ui/themes/ThemeManager.cpp b/launcher/ui/themes/ThemeManager
  }
  
  ThemeManager::~ThemeManager()
-@@ -352,6 +355,60 @@
+@@ -364,6 +368,60 @@
      }
  }
  
@@ -84,8 +86,8 @@ diff -ru a/launcher/ui/themes/ThemeManager.cpp b/launcher/ui/themes/ThemeManager
  {
      m_themes.clear();
 diff -ru a/launcher/ui/themes/ThemeManager.h b/launcher/ui/themes/ThemeManager.h
---- a/launcher/ui/themes/ThemeManager.h
-+++ b/launcher/ui/themes/ThemeManager.h
+--- a/launcher/ui/themes/ThemeManager.h	2026-12-22 14:09:20.071773099 +0100
++++ b/launcher/ui/themes/ThemeManager.h	2026-12-22 14:09:20.072850725 +0100
 @@ -22,6 +22,10 @@
  #include <QLoggingCategory>
  #include <QString>

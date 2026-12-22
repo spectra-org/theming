@@ -521,6 +521,7 @@ the empty `resources` folder Prism makes in it). Live needs
 `programs.spectra.theming.prism.withLoader pkgs.prismlauncher`: a
 50-line patch (`prism/live-themes.patch`, upstreamable) that watches the
 themes folder and re-applies the current theme when its files change. It
+applies to Prism 12 only (11 has no `QDirListing`: Prism 11 needs theming v0.5.5's patch). It
 rebuilds Prism from source; without it the colours apply at Prism's next
 start. Check: `tools/prism-theming-test/run.sh <package> patched|plain`.
 
