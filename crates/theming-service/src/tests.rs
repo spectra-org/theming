@@ -124,7 +124,7 @@ fn the_home_is_identical_after_serve_off_and_revert() {
     )
     .unwrap();
     // An installed app's icon template, as its package puts it (the kit's installIcon).
-    let templates = home.join(".local/share/spectra/icon-templates");
+    let templates = home.join(".local/share/icons/spectra-templates");
     std::fs::create_dir_all(&templates).unwrap();
     std::fs::write(
         templates.join("spectra-music.svg"),

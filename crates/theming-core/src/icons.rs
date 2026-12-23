@@ -4,7 +4,7 @@
 //! launcher finds these before the packaged icons; without the files it
 //! finds the packaged ones. No `index.theme` here: one would hide the
 //! system's hicolor directories. Each app owns its icon: its package installs
-//! one template (`share/spectra/icon-templates/<icon>.svg`, the kit's
+//! one template (`share/icons/spectra-templates/<icon>.svg`, the kit's
 //! `installIcon`, which also makes the packaged icon from it), found here in
 //! the XDG data dirs; the templates name colour slots (`{{icon-ink}}`), which
 //! a [`Style`] maps to theme colours. An app not installed is not themed.
@@ -21,8 +21,10 @@ pub const TARGET: &str = "icons";
 /// Where the icons go, relative to theming's directory.
 pub const DIR: &str = "share/icons/hicolor/scalable/apps";
 
-/// Where an app's package installs its icon template, in a data dir.
-pub const TEMPLATES: &str = "spectra/icon-templates";
+/// Where an app's package installs its icon template, in a data dir: under
+/// `icons` because every profile links that (a NixOS user profile links only
+/// `environment.pathsToLink`); no `index.theme`, so icon lookup skips it.
+pub const TEMPLATES: &str = "icons/spectra-templates";
 
 /// The browser extension's toolbar icon (read by its native host): built in,
 /// the extension has no package of its own; an installed template replaces it.

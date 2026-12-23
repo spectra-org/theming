@@ -74,10 +74,10 @@ fn every_icon_renders_in_both_styles() {
 /// The paths are a public contract: the Home Manager module puts
 /// `<theming>/share` in XDG_DATA_DIRS, the browser host reads
 /// `spectra-browser.svg` there, and each app's package installs its template
-/// at `share/spectra/icon-templates/<icon>.svg` (the kit's `installIcon`).
+/// at `share/icons/spectra-templates/<icon>.svg` (the kit's `installIcon`).
 #[test]
 fn icon_paths_are_the_public_contract() {
-    assert_eq!(TEMPLATES, "spectra/icon-templates");
+    assert_eq!(TEMPLATES, "icons/spectra-templates");
     let a = data_dir(&[("spectra-music.svg", APP)]);
     let files: Vec<String> = targets(Style::Primary, &discover(&[a.path().into()]))
         .into_iter()
@@ -113,7 +113,7 @@ fn only_plain_svgs_in_the_icon_folder() {
 /// An app's template as its package installs it (every slot once).
 const APP: &str = "<svg xmlns=\"http://www.w3.org/2000/svg\"><rect fill=\"{{icon-tile}}\" stroke=\"{{icon-rim}}\"/><path fill=\"{{icon-muted}}\"/><path fill=\"{{icon-ink}}\"/><path fill=\"{{icon-accent}}\"/><path fill=\"{{icon-warm}}\"/></svg>\n";
 
-/// A data dir with these templates in `spectra/icon-templates`.
+/// A data dir with these templates in `icons/spectra-templates`.
 fn data_dir(files: &[(&str, &str)]) -> tempfile::TempDir {
     let d = tempfile::tempdir().unwrap();
     let t = d.path().join(TEMPLATES);
