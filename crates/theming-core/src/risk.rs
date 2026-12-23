@@ -178,7 +178,7 @@ mod tests {
         }
     }
 
-    /// unit.toml lists the same parts (126).
+    /// unit.toml lists the same parts.
     #[test]
     fn the_unit_toml_lists_the_same_parts() {
         let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../unit.toml");

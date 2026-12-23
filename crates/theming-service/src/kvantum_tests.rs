@@ -1,4 +1,4 @@
-//! The kvantum target's revert (133): copied into Kvantum's config folder
+//! The kvantum target's revert: copied into Kvantum's config folder
 //! under serve, the fallback in the copies at `off` (a pointer), and the
 //! home as before after a revert, the theme's folder too.
 

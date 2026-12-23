@@ -1,5 +1,5 @@
 //! `spectra-docs`: a built-in style of the `zen-web` target, not a Catppuccin
-//! userstyle. Spectra's docs site (147) draws with the scheme's roles as CSS
+//! userstyle. Spectra's docs site draws with the scheme's roles as CSS
 //! variables (`--primary`, `--surface-container`, …); this sets them from
 //! theme.json, so the site recolours live with the desktop. No LESS, no lessc.
 

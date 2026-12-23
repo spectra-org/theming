@@ -18,7 +18,7 @@ fn catppuccin() -> ThemeFile {
     .unwrap()
 }
 
-/// A wallpaper scheme (098) as the daemon writes it: roles, base16 from them.
+/// A wallpaper scheme as the daemon writes it: roles, base16 from them.
 fn wallpaper() -> ThemeFile {
     let roles = [
         ("primary", "#80d4da"),

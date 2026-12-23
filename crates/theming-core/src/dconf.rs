@@ -1,4 +1,4 @@
-//! The `dconf` target (132): Spectra's light/dark, and with `icons.variants`
+//! The `dconf` target: Spectra's light/dark, and with `icons.variants`
 //! the icon theme, in the dconf keys GTK, xdg-desktop-portal-gtk, Electron
 //! and Qt read. The one recorded exception to "no dconf" (116 rule 1): these
 //! two keys only; the value before theming is kept in the manifest

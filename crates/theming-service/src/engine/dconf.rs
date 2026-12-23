@@ -1,4 +1,4 @@
-//! The dconf target's keys (132): the one place theming changes a setting
+//! The dconf target's keys: the one place theming changes a setting
 //! of yours, through the Runner (`dconf read|write|reset`), never anything
 //! but `dconf::KEYS`. The value before theming is kept in the manifest and
 //! put back by `off` and `revert`. A key changed by someone else since

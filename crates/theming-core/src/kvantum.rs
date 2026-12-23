@@ -1,4 +1,4 @@
-//! The `kvantum` target (133, experimental): a Kvantum theme `Spectra` from
+//! The `kvantum` target (experimental): a Kvantum theme `Spectra` from
 //! the live base16 colours, so Qt apps started after a theme change get its
 //! colours and light/dark. The templates are Stylix's `Base16Kvantum` (MIT,
 //! Daniel Thwaites and the Stylix contributors), the highlight on base0D
