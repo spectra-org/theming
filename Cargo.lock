@@ -696,17 +696,17 @@ dependencies = [
 [[package]]
 name = "spectra-build"
 version = "0.3.0"
-source = "git+https://github.com/spectra-org/kit?branch=master#b55a074e82e243a641f162354a0c6709a942e2c4"
+source = "git+https://github.com/spectra-org/kit?branch=master#62c83ca8cd71b33a71b7957c3cb20eec59bbcf37"
 
 [[package]]
 name = "spectra-macros"
 version = "0.3.0"
-source = "git+https://github.com/spectra-org/kit?branch=master#b55a074e82e243a641f162354a0c6709a942e2c4"
+source = "git+https://github.com/spectra-org/kit?branch=master#62c83ca8cd71b33a71b7957c3cb20eec59bbcf37"
 
 [[package]]
 name = "spectra-rt"
 version = "0.3.0"
-source = "git+https://github.com/spectra-org/kit?branch=master#b55a074e82e243a641f162354a0c6709a942e2c4"
+source = "git+https://github.com/spectra-org/kit?branch=master#62c83ca8cd71b33a71b7957c3cb20eec59bbcf37"
 dependencies = [
  "event-listener",
  "parking",
@@ -717,7 +717,7 @@ dependencies = [
 [[package]]
 name = "spectra-servicekit"
 version = "0.3.0"
-source = "git+https://github.com/spectra-org/kit?branch=master#b55a074e82e243a641f162354a0c6709a942e2c4"
+source = "git+https://github.com/spectra-org/kit?branch=master#62c83ca8cd71b33a71b7957c3cb20eec59bbcf37"
 dependencies = [
  "anyhow",
  "rustix",
@@ -730,7 +730,7 @@ dependencies = [
 [[package]]
 name = "spectra-theme-file"
 version = "0.3.0"
-source = "git+https://github.com/spectra-org/kit?branch=master#b55a074e82e243a641f162354a0c6709a942e2c4"
+source = "git+https://github.com/spectra-org/kit?branch=master#62c83ca8cd71b33a71b7957c3cb20eec59bbcf37"
 dependencies = [
  "schemars",
  "serde",
