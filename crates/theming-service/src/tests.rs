@@ -123,6 +123,14 @@ fn the_home_is_identical_after_serve_off_and_revert() {
         ),
     )
     .unwrap();
+    // An installed app's icon template, as its package puts it (the kit's installIcon).
+    let templates = home.join(".local/share/spectra/icon-templates");
+    std::fs::create_dir_all(&templates).unwrap();
+    std::fs::write(
+        templates.join("spectra-music.svg"),
+        "<svg fill=\"{{icon-ink}}\"/>\n",
+    )
+    .unwrap();
     let before = snapshot(&home);
 
     let vars: BTreeMap<&str, OsString> = [
@@ -139,7 +147,8 @@ fn the_home_is_identical_after_serve_off_and_revert() {
         run: &fake,
     };
     let cfg =
-        spectra_theming_core::config::load(&spectra_theming_core::config::source(&env)).unwrap();
+        spectra_theming_core::config::load_in(&env, &spectra_theming_core::config::source(&env))
+            .unwrap();
 
     crate::serve::step(&cfg, &env, &engine);
     let during = snapshot(&home);

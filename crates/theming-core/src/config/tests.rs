@@ -89,10 +89,15 @@ fn terminal_targets_use_palette_indices_unless_truecolor() {
 
 #[test]
 fn icons_expand_to_one_target_per_icon() {
-    let c = parse("[targets.icons]\n[icons]\nstyle = \"tonal\"\n").unwrap();
+    let data = tempfile::tempdir().unwrap();
+    let t = data.path().join(crate::icons::TEMPLATES);
+    std::fs::create_dir_all(&t).unwrap();
+    std::fs::write(t.join("spectra-music.svg"), "<svg fill=\"{{icon-ink}}\"/>").unwrap();
+    let mut c = parse("[targets.icons]\n[icons]\nstyle = \"tonal\"\n").unwrap();
+    c.icon_dirs = vec![data.path().into()];
     let ts = c.targets().unwrap();
-    assert_eq!(ts.len(), crate::icons::ICONS.len());
-    assert_eq!(ts[0].name, "icons:spectra-music");
+    let names: Vec<_> = ts.iter().map(|t| t.name.as_str()).collect();
+    assert_eq!(names, ["icons:spectra-browser", "icons:spectra-music"]);
     assert!(ts[0].template.contains("{{primaryContainer}}"), "tonal");
     assert!(
         ts.iter()

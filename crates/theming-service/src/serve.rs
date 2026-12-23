@@ -177,7 +177,7 @@ pub fn copies(cfg: &Config, env: Env, targets: &[Target], out: &Out) -> Vec<Mirr
 pub fn serve(env: Env, out: &Out, run: &dyn Runner) -> anyhow::Result<()> {
     let engine = Engine { out, run };
     let mut src = config::source(env);
-    let mut cfg = config::load(&src).unwrap_or_else(|e| {
+    let mut cfg = config::load_in(env, &src).unwrap_or_else(|e| {
         eprintln!("theming: {e:#}; using the defaults");
         Config::default()
     });
@@ -230,7 +230,7 @@ pub fn serve(env: Env, out: &Out, run: &dyn Runner) -> anyhow::Result<()> {
         let now = config::source(env);
         if let Some(s) = cfg_watch.tick(now) {
             src = s;
-            match config::load(&src) {
+            match config::load_in(env, &src) {
                 Ok(c) => {
                     cfg = c;
                     theme_watch = watched(&cfg);

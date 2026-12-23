@@ -3,12 +3,17 @@
 //! Home Manager puts `<theming>/share` first in `XDG_DATA_DIRS`, so a
 //! launcher finds these before the packaged icons; without the files it
 //! finds the packaged ones. No `index.theme` here: one would hide the
-//! system's hicolor directories. The shapes are the packaged icons'; the
-//! templates name colour slots (`{{icon-ink}}`), which a [`Style`] maps to
-//! theme colours.
+//! system's hicolor directories. Each app owns its icon: its package installs
+//! one template (`share/spectra/icon-templates/<icon>.svg`, the kit's
+//! `installIcon`, which also makes the packaged icon from it), found here in
+//! the XDG data dirs; the templates name colour slots (`{{icon-ink}}`), which
+//! a [`Style`] maps to theme colours. An app not installed is not themed.
+
+use std::path::{Path, PathBuf};
 
 use serde::Deserialize;
 
+use crate::paths::{Env, set};
 use crate::targets::{Kind, Reload, Restore, Target};
 
 pub const TARGET: &str = "icons";
@@ -16,35 +21,25 @@ pub const TARGET: &str = "icons";
 /// Where the icons go, relative to theming's directory.
 pub const DIR: &str = "share/icons/hicolor/scalable/apps";
 
-/// Icon name → template. The names are the packaged icons' (the desktop
-/// entries' `Icon=`); `spectra-browser` is the extension's toolbar icon,
-/// read by its native host.
-pub const ICONS: [(&str, &str); 6] = [
-    (
-        "spectra-music",
-        include_str!("templates/icons/spectra-music.svg"),
-    ),
-    (
-        "spectra-home",
-        include_str!("templates/icons/spectra-home.svg"),
-    ),
-    (
-        "spectra-vault",
-        include_str!("templates/icons/spectra-vault.svg"),
-    ),
-    (
-        "spectra-calendar",
-        include_str!("templates/icons/spectra-calendar.svg"),
-    ),
-    (
-        "spectra-files",
-        include_str!("templates/icons/spectra-files.svg"),
-    ),
-    (
-        "spectra-browser",
-        include_str!("templates/icons/spectra-browser.svg"),
-    ),
-];
+/// Where an app's package installs its icon template, in a data dir.
+pub const TEMPLATES: &str = "spectra/icon-templates";
+
+/// The browser extension's toolbar icon (read by its native host): built in,
+/// the extension has no package of its own; an installed template replaces it.
+const BROWSER: (&str, &str) = (
+    "spectra-browser",
+    include_str!("templates/icons/spectra-browser.svg"),
+);
+
+/// A template larger than this is not an icon.
+pub const MAX_TEMPLATE: usize = 64 * 1024;
+
+/// An icon (its name, the desktop entries' `Icon=`) and its template.
+#[derive(Clone, Debug, PartialEq)]
+pub struct Template {
+    pub icon: String,
+    pub src: String,
+}
 
 #[derive(
     Clone, Copy, Debug, Default, PartialEq, Eq, Deserialize, serde::Serialize, schemars::JsonSchema,
@@ -147,18 +142,96 @@ pub fn is_file(f: &str) -> bool {
         })
 }
 
+/// The XDG data dirs, most important first: `$XDG_DATA_HOME` (else
+/// `~/.local/share`), then `$XDG_DATA_DIRS` (else `/usr/local/share:/usr/share`);
+/// relative entries are ignored, as the spec says.
+pub fn data_dirs(env: Env) -> Vec<PathBuf> {
+    let home = set(env, "XDG_DATA_HOME")
+        .map(PathBuf::from)
+        .or_else(|| set(env, "HOME").map(|h| PathBuf::from(h).join(".local/share")));
+    let dirs = set(env, "XDG_DATA_DIRS").unwrap_or_else(|| "/usr/local/share:/usr/share".into());
+    home.into_iter()
+        .chain(std::env::split_paths(&dirs))
+        .filter(|d| d.is_absolute())
+        .collect()
+}
+
+/// The installed apps' templates in `dirs` (the first dir with an icon wins)
+/// and the browser's, sorted by icon. A file that is not a plain slotted
+/// SVG is skipped.
+pub fn discover(dirs: &[PathBuf]) -> Vec<Template> {
+    let mut found = std::collections::BTreeMap::new();
+    for dir in dirs {
+        let Ok(entries) = std::fs::read_dir(dir.join(TEMPLATES)) else {
+            continue;
+        };
+        for e in entries.flatten() {
+            let name = e.file_name();
+            let Some(icon) = name.to_str().and_then(icon_name) else {
+                continue;
+            };
+            if found.contains_key(icon) {
+                continue;
+            }
+            if let Some(src) = read_template(&e.path()) {
+                found.insert(icon.to_string(), src);
+            }
+        }
+    }
+    found
+        .entry(BROWSER.0.to_string())
+        .or_insert_with(|| BROWSER.1.to_string());
+    found
+        .into_iter()
+        .map(|(icon, src)| Template { icon, src })
+        .collect()
+}
+
+/// `<icon>.svg` → `<icon>`: letters, digits, `.`, `-`, `_`, no leading dot.
+fn icon_name(file: &str) -> Option<&str> {
+    let icon = file.strip_suffix(".svg")?;
+    (!icon.is_empty()
+        && !icon.starts_with('.')
+        && icon
+            .chars()
+            .all(|c| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | '_')))
+    .then_some(icon)
+}
+
+/// A small SVG file whose only placeholders are icon slots.
+fn read_template(path: &Path) -> Option<String> {
+    let meta = std::fs::metadata(path).ok()?;
+    if !meta.is_file() || meta.len() > MAX_TEMPLATE as u64 {
+        return None;
+    }
+    let src = std::fs::read_to_string(path).ok()?;
+    let slots = slots(Style::Primary).map(|(s, _)| s);
+    let mut rest = src.as_str();
+    while let Some(i) = rest.find("{{") {
+        let (slot, tail) = rest[i + 2..].split_once("}}")?;
+        if !slot
+            .strip_prefix("icon-")
+            .is_some_and(|s| slots.contains(&s))
+        {
+            return None;
+        }
+        rest = tail;
+    }
+    src.contains("<svg").then_some(src)
+}
+
 /// One include target per icon: a missing file means the packaged icon, so
 /// `off` just removes them. Nothing to reload: launchers look icons up
 /// again (Spectra's own QML follows the manifest), other apps at restart.
-pub fn targets(style: Style) -> Vec<Target> {
-    ICONS
+pub fn targets(style: Style, templates: &[Template]) -> Vec<Target> {
+    templates
         .iter()
-        .map(|(icon, src)| Target {
-            name: target_name(icon),
-            file: file(icon),
+        .map(|t| Target {
+            name: target_name(&t.icon),
+            file: file(&t.icon),
             kind: Kind::Include,
             restore: Restore::Reread,
-            template: template(src, style),
+            template: template(&t.src, style),
             reload: Reload::None,
             revert_reload: None,
             fallback: None,

@@ -24,6 +24,11 @@ pub struct Config {
     #[serde(skip)]
     #[schemars(skip)]
     pub enable_set: bool,
+    /// The data dirs the `icons` target finds the apps' templates in
+    /// (`load_in`; empty: only the built-in browser icon).
+    #[serde(skip)]
+    #[schemars(skip)]
+    pub icon_dirs: Vec<PathBuf>,
     /// The theme.json to follow. Default: Spectra's
     /// (`$XDG_STATE_HOME/spectra/theme.json`).
     pub theme: Option<PathBuf>,
@@ -255,7 +260,10 @@ impl Config {
         let mut out = Vec::new();
         for (name, c) in self.targets.iter().filter(|(_, c)| c.enable) {
             if name == icons::TARGET {
-                out.extend(icons::targets(self.icons.style));
+                out.extend(icons::targets(
+                    self.icons.style,
+                    &icons::discover(&self.icon_dirs),
+                ));
                 continue;
             }
             if name == palette::TARGET {
@@ -333,6 +341,14 @@ pub fn source(env: Env) -> Source {
 
 pub fn load(src: &Source) -> anyhow::Result<Config> {
     APP.load(src)
+}
+
+/// `load` with the XDG data dirs of `env`, where the `icons` target looks for
+/// the installed apps' templates (at each pass, so a new app's icon follows).
+pub fn load_in(env: Env, src: &Source) -> anyhow::Result<Config> {
+    let mut c = load(src)?;
+    c.icon_dirs = icons::data_dirs(env);
+    Ok(c)
 }
 
 pub fn parse(text: &str) -> anyhow::Result<Config> {

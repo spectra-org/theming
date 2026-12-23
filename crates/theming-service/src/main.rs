@@ -47,7 +47,7 @@ fn main() -> anyhow::Result<()> {
         out: &out,
         run: &System,
     };
-    let cfg = || config::load(&config::source(&env));
+    let cfg = || config::load_in(&env, &config::source(&env));
     match cmd.as_str() {
         "serve" => serve::serve(&env, &out, &System),
         "portal" => Ok(spectra_theming::portal::standalone(

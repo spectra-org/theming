@@ -108,7 +108,7 @@ pub fn after_switch(args: &[String], env: Env, engine: &Engine) {
     if engine.out.is_off() {
         return;
     }
-    let cfg = match config::load(&config::source(env)) {
+    let cfg = match config::load_in(env, &config::source(env)) {
         Ok(c) => c,
         Err(e) => {
             eprintln!("theming: {e:#}");
@@ -125,7 +125,7 @@ pub fn after_switch(args: &[String], env: Env, engine: &Engine) {
 
 /// `render --theme <file> --out <dir> [--icons primary|tonal] <target>…`: the
 /// built-in targets rendered with that theme, one file each under `<dir>`
-/// (`icons`: every icon; `palette`, `kvantum`: both files), as the home-manager module builds the fallbacks
+/// (`icons`: every installed app's icon; `palette`, `kvantum`: both files), as the home-manager module builds the fallbacks
 /// from your Stylix colours. Writes only to `<dir>`.
 pub fn render(args: &[String]) -> anyhow::Result<()> {
     let mut theme = None;
@@ -152,7 +152,10 @@ pub fn render(args: &[String]) -> anyhow::Result<()> {
     let out = Out::new(dir);
     for n in names {
         let all = match n.as_str() {
-            icons::TARGET => icons::targets(style),
+            icons::TARGET => {
+                let installed = icons::data_dirs(&spectra_theming_core::paths::env);
+                icons::targets(style, &icons::discover(&installed))
+            }
             palette::TARGET => palette::targets(),
             kvantum::TARGET => kvantum::targets(),
             _ => vec![targets::builtin(&n).with_context(|| format!("no built-in target {n:?}"))?],

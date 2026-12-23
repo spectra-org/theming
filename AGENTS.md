@@ -8,6 +8,7 @@ The brief for this repo; the project-wide rules follow at the end. Tier: stable.
 - `out.rs` is the only writer; `reload.rs` (and `portal/` for gtk) the only reach into other processes; dconf goes through the `Runner` port (`engine/dconf.rs`). Keep it so.
 - Every file written goes in `manifest.json`; a new target needs its fallback (back to the user's colours), its `off` path and its revert test.
 - Target file paths are a stable contract (a test pins them); change them only with a decision.
+- **App icons (shell 187): never a copy of an app's icon here.** Each app ships its one template (`share/spectra/icon-templates/<icon>.svg`, colour slots `{{icon-ink}}` …, installed with the kit's `installIcon`, which also makes its packaged icon); `icons::discover` finds them in the XDG data dirs at each pass. A new app needs no change here; only `spectra-browser` (the extension has no package) is built in.
 - Config types derive `schemars::JsonSchema`; after a change run [`shell: tools/nix-options/gen`](https://github.com/spectra-org/shell/blob/master/tools/nix-options/gen).
 
 ## Gotchas
