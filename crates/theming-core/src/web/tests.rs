@@ -115,3 +115,15 @@ fn mail_rules_follow_the_proton_style_to_its_sites_only() {
     off.mail = mail::Mail::Original;
     assert!(extra(&off, "proton", &proton, &t).is_none());
 }
+
+#[test]
+fn nixos_search_leftovers_follow_its_style_to_its_sites_only() {
+    let style = format!("{STYLE}\n@-moz-document domain(\"search.nixos.org\") {{ a {{}} }}");
+    let mut t = theme("light", "#ff0000");
+    let e = extra(&spec(), "nixos-search", &style, &t).unwrap();
+    assert!(e.starts_with("@-moz-document domain(\"search.nixos.org\") {"));
+    assert!(e.contains("--result-item-show-more-background"));
+    assert!(extra(&spec(), "nixos-manual", &style, &t).is_none());
+    t.base16.clear();
+    assert!(extra(&spec(), "nixos-search", &style, &t).is_none());
+}

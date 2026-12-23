@@ -14,6 +14,7 @@ use spectra_theme_file::ThemeFile;
 pub mod docs;
 pub mod important;
 pub mod mail;
+pub mod nixsearch;
 pub mod palette;
 pub mod usercss;
 
@@ -164,20 +165,25 @@ pub fn source(spec: &Spec, style: &str, text: &str, theme: &ThemeFile) -> Option
 }
 
 /// Spectra's own CSS after a compiled style (plain CSS, not through LESS):
-/// the mail bodies for the mail styles (`mail`).
+/// the mail bodies for the mail styles (`mail`), the leftovers of `nixos-search`.
 pub fn extra(spec: &Spec, style: &str, text: &str, theme: &ThemeFile) -> Option<String> {
-    if !mail::STYLES.contains(&style) {
+    let mail = mail::STYLES.contains(&style);
+    if !mail && style != nixsearch::STYLE {
         return None;
     }
     let colours = palette::from_base16(&theme.base16)?;
     let sites = mail::sites(text)?;
-    mail::rules(
-        spec.mail,
-        sites,
-        &colours,
-        &spec.accent,
-        theme.mode != "light",
-    )
+    if mail {
+        mail::rules(
+            spec.mail,
+            sites,
+            &colours,
+            &spec.accent,
+            theme.mode != "light",
+        )
+    } else {
+        nixsearch::rules(sites, &colours, &spec.accent)
+    }
 }
 
 /// The file the loader reads: every compiled style, rewritten to win as a

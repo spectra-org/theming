@@ -433,6 +433,12 @@ a style). What differs from Stylus:
   kept; images turned back, so they show toned between the two), like Dark
   Reader's filter mode; `original`: as sent.
 
+- `nixos-search` (search.nixos.org, 191): Catppuccin sets the site's colour
+  variables; Spectra adds the leftovers of the site's light base (inline code,
+  `pre`, inputs, alerts, navbar links, the "show more" bar, selected and hovered
+  items), under the style's own `@-moz-document`, so a light theme shows no
+  original colour either. Nothing to configure: `styles = [ "nixos-search" ];`.
+
 One style is built in, not a Catppuccin one: `spectra-docs` (147) sets the
 colour-role variables of Spectra's docs site (`spectra-org.github.io`, and a
 local preview on `127.0.0.1`/`localhost` or a file) from theme.json, so the
