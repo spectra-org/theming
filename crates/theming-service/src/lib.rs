@@ -4,6 +4,7 @@
 //! only things that reach other processes (`hyprland` only listens).
 
 pub mod cli;
+pub mod cursor;
 pub mod electron;
 pub mod engine;
 pub mod hyprland;

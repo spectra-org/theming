@@ -11,7 +11,7 @@ use crate::palette;
 use crate::paths::{APP, Env};
 use crate::targets::{self, Kind, Reload, Restore, Target};
 use crate::web;
-use crate::{dconf, icons, kvantum};
+use crate::{cursor, dconf, icons, kvantum};
 
 mod resolve;
 
@@ -42,7 +42,7 @@ pub struct Config {
     /// `vesktop`, `fish`, `nvim`, `starship`, `obsidian`, `gtk`, `zen`,
     /// `zen-web`, `vimium`, `icons`, `palette` (palette.yaml and palette.json, the
     /// base16 colours for other tools), `kvantum` (a Kvantum theme `Spectra`,
-    /// for Qt apps at their start), `dconf` (only the ones listed and enabled run; `starship` needs
+    /// for Qt apps at their start), `cursor` (the `cursor` table), `dconf` (only the ones listed and enabled run; `starship` needs
     /// `template`, your starship.toml with `palette = "spectra"`; `zen-web`
     /// needs `web`); any other name is your own and needs `template` and `file`.
     pub targets: BTreeMap<String, TargetConfig>,
@@ -61,6 +61,9 @@ pub struct Config {
     pub kvantum: crate::kvantum::Kvantum,
     /// The icons target: Spectra's app icons in the theme's colours.
     pub icons: crate::icons::Icons,
+    /// The cursor target (experimental): a cursor theme in the theme's
+    /// colours, applied live (Hyprland, dconf's `cursor-theme`).
+    pub cursor: crate::cursor::Cursor,
     /// The dconf target (experimental, off unless listed): light/dark and
     /// `icons.variants` in dconf, the prior values put back by `off`/`revert`.
     pub dconf: crate::dconf::Dconf,
@@ -99,6 +102,11 @@ impl Config {
     pub fn dconf_want(&self, mode: &str) -> Option<Vec<(String, String)>> {
         let on = self.enable && self.targets.get(dconf::TARGET).is_some_and(|t| t.enable);
         on.then(|| dconf::want(mode, self.icons.variants.as_ref()))
+    }
+
+    /// The cursor target is on (theming too).
+    pub fn cursor_on(&self) -> bool {
+        self.enable && self.targets.get(cursor::TARGET).is_some_and(|t| t.enable)
     }
 }
 

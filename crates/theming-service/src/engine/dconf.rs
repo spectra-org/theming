@@ -1,11 +1,12 @@
-//! The dconf target's keys: the one place theming changes a setting
+//! The dconf keys (the dconf target's, and the cursor target's
+//! `cursor-theme`): the one place theming changes a setting
 //! of yours, through the Runner (`dconf read|write|reset`), never anything
 //! but `dconf::KEYS`. The value before theming is kept in the manifest and
 //! put back by `off` and `revert`. A key changed by someone else since
 //! theming wrote it (you, a Home Manager switch) is yours: it becomes the
 //! value put back later, and a restore leaves it as it is.
 
-use spectra_theming_core::dconf::{KEYS, TARGET};
+use spectra_theming_core::dconf::{KEYS, owner};
 use spectra_theming_core::manifest::Setting;
 
 use super::Engine;
@@ -56,7 +57,7 @@ impl Engine<'_> {
             }
             m.settings.retain(|s| s.key != *key);
             m.settings.push(Setting {
-                target: TARGET.into(),
+                target: owner(key).into(),
                 key: key.clone(),
                 prior,
                 value: value.clone(),

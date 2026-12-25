@@ -153,6 +153,12 @@ tier = "experimental"
 what = "writes two of your dconf keys (put back by off and revert)"
 
 [[parts]]
+name = "cursor"
+risk = "high"
+tier = "experimental"
+what = "a cursor theme from a source theme's SVGs; hyprctl setcursor and dconf's cursor-theme"
+
+[[parts]]
 name = "kvantum"
 risk = "high"
 tier = "experimental"

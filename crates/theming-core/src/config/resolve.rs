@@ -16,6 +16,7 @@ impl Config {
                 || name == palette::TARGET
                 || name == dconf::TARGET
                 || name == kvantum::TARGET
+                || name == cursor::TARGET
             {
                 if t.template.is_some()
                     || t.file.is_some()
@@ -73,6 +74,12 @@ impl Config {
                 bail!("icons.variants: needs the dconf target (apps = [ \"dconf\" ])");
             }
         }
+        self.cursor.validate().map_err(|e| anyhow!(e))?;
+        if self.targets.get(cursor::TARGET).is_some_and(|t| t.enable)
+            && self.cursor.source.is_none()
+        {
+            bail!("targets.cursor: needs cursor.source (a cursor theme with cursors_scalable)");
+        }
         if self.preview_delay_ms.is_some_and(|d| d > 5000) {
             bail!("preview_delay_ms: 0 to 5000");
         }
@@ -96,7 +103,7 @@ impl Config {
                 out.extend(palette::targets());
                 continue;
             }
-            if name == dconf::TARGET {
+            if name == dconf::TARGET || name == cursor::TARGET {
                 continue;
             }
             if name == kvantum::TARGET {

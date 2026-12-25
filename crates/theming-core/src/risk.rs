@@ -136,6 +136,12 @@ pub const PARTS: &[Part] = &[
         "writes two of your dconf keys (put back by off and revert)",
     ),
     p(
+        "cursor",
+        High,
+        None,
+        "a cursor theme from a source theme's SVGs; hyprctl setcursor and dconf's cursor-theme",
+    ),
+    p(
         "kvantum",
         High,
         None,

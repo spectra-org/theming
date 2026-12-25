@@ -1,7 +1,7 @@
 //! The `dconf` target: Spectra's light/dark, and with `icons.variants`
 //! the icon theme, in the dconf keys GTK, xdg-desktop-portal-gtk, Electron
 //! and Qt read. The one recorded exception to "no dconf" (116 rule 1): these
-//! two keys only; the value before theming is kept in the manifest
+//! two keys only (and `cursor-theme`, the `cursor` target's); the value before theming is kept in the manifest
 //! (`manifest::Setting`) and put back by `off` and `revert` while the key
 //! still holds what theming wrote. No file: nothing is rendered.
 
@@ -12,8 +12,19 @@ use crate::icons::Variants;
 pub const TARGET: &str = "dconf";
 pub const COLOR_SCHEME: &str = "/org/gnome/desktop/interface/color-scheme";
 pub const ICON_THEME: &str = "/org/gnome/desktop/interface/icon-theme";
-/// Every key the target may write; nothing else is ever touched.
-pub const KEYS: [&str; 2] = [COLOR_SCHEME, ICON_THEME];
+/// Written by the `cursor` target (shell 194), with the same rules.
+pub const CURSOR_THEME: &str = "/org/gnome/desktop/interface/cursor-theme";
+/// Every key theming may write; nothing else is ever touched.
+pub const KEYS: [&str; 3] = [COLOR_SCHEME, ICON_THEME, CURSOR_THEME];
+
+/// The target a key belongs to (in the manifest and `status`).
+pub fn owner(key: &str) -> &'static str {
+    if key == CURSOR_THEME {
+        crate::cursor::TARGET
+    } else {
+        TARGET
+    }
+}
 
 #[derive(Deserialize, Debug, Clone, PartialEq, Default, schemars::JsonSchema)]
 #[serde(default, deny_unknown_fields)]

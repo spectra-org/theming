@@ -40,3 +40,9 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Read at runtime, not included
+
+| Piece | Licence | Used by |
+| --- | --- | --- |
+| [catppuccin/cursors](https://github.com/catppuccin/cursors) (shapes from [Volantes Cursors](https://github.com/varlesh/volantes-cursors), Copyright (c) Catppuccin, varlesh): the `cursor` target's default source, from nixpkgs' `catppuccin-cursors` through Stylix | GPL-2.0 | `crates/theming-service/src/cursor/` reads its `cursors_scalable` SVGs and writes them recoloured into `$XDG_STATE_HOME/spectra/theming/share/icons/spectra-cursor-{a,b}`: a derivative that stays on your machine. `crates/theming-core/src/cursor.rs` names its colours (Catppuccin's palette, MIT above). |

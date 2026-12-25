@@ -20,11 +20,12 @@ spectra-theming: other apps follow Spectra's colours
   revert                        remove everything theming wrote
   after-switch <key>=<value>... the dconf keys a Home Manager switch just
                                 wrote: theming's values back over them (the
-                                dconf target; your prior kept)
+                                dconf and cursor targets; your prior kept)
   obsidian list                 Obsidian's vaults; which get the snippet
   obsidian add|remove <vault>   link the snippet into a vault, or take it out
-  render --theme <theme.json> --out <dir> <target>...
-                                render built-in targets into <dir> (fallbacks)
+  render --theme <theme.json> --out <dir> [--cursor-source <dir>] <target>...
+                                render built-in targets into <dir> (fallbacks;
+                                cursor: the cursor theme from a source theme)
   electron <app.asar> <out.asar> <target> [--also <script.js>]...
                                 an Electron app's archive with the loader that
                                 follows <target>.css live (build time)";

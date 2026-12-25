@@ -173,7 +173,9 @@ impl Engine<'_> {
     pub fn off(&self, fallback_of: &dyn Fn(&str) -> Option<PathBuf>, copies: &[Mirror]) {
         let keep: Vec<Mirror> = copies.iter().filter(|c| c.pointer).cloned().collect();
         self.copies(&keep);
+        self.cursor_release();
         self.settings(&[], &[]);
+        self.cursor_remove();
         let mut m = self.out.manifest();
         for e in m.files.clone() {
             if self.restore(&e, fallback_of(&e.target)) {
@@ -191,7 +193,9 @@ impl Engine<'_> {
     /// theming leaves behind (your config no longer names any of it).
     pub fn revert(&self) {
         self.copies(&[]);
+        self.cursor_release();
         self.settings(&[], &[]);
+        self.cursor_remove();
         for e in &self.out.manifest().files {
             self.restore(e, None);
         }
@@ -202,6 +206,7 @@ impl Engine<'_> {
 }
 
 mod copies;
+pub mod cursor;
 mod dconf;
 #[cfg(test)]
 pub(crate) mod tests;

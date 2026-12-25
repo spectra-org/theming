@@ -3,6 +3,7 @@
 //! here is pure; the service (spectra-theming) does the writing and reloading.
 
 pub mod config;
+pub mod cursor;
 pub mod dconf;
 pub mod icons;
 pub mod kvantum;

@@ -77,15 +77,36 @@ impl Out {
     }
 
     pub fn write(&self, file: &str, data: &str) -> std::io::Result<()> {
+        self.write_bytes(file, data.as_bytes())
+    }
+
+    pub fn write_bytes(&self, file: &str, data: &[u8]) -> std::io::Result<()> {
         let path = self.path(file).ok_or_else(|| invalid(file))?;
         let dir = path.parent().expect("inside the root");
         std::fs::create_dir_all(dir)?;
         let name = path.file_name().expect("a file name").to_string_lossy();
         let tmp = dir.join(format!(".{name}.tmp"));
         let mut f = std::fs::File::create(&tmp)?;
-        f.write_all(data.as_bytes())?;
+        f.write_all(data)?;
         f.sync_all()?;
         drop(f);
+        std::fs::rename(&tmp, &path)
+    }
+
+    /// A link at `file` to `to`, a name in the same folder (the cursor
+    /// theme's other names, the link to its slot in use), made beside it and
+    /// renamed over: a reader sees the old link or the new one.
+    pub fn link_to(&self, file: &str, to: &str) -> std::io::Result<()> {
+        let path = self.path(file).ok_or_else(|| invalid(file))?;
+        let dir = path.parent().expect("inside the root");
+        if to.is_empty() || to.contains('/') || to.starts_with('.') {
+            return Err(invalid(to));
+        }
+        std::fs::create_dir_all(dir)?;
+        let name = path.file_name().expect("a file name").to_string_lossy();
+        let tmp = dir.join(format!(".{name}.tmp"));
+        let _ = std::fs::remove_file(&tmp);
+        std::os::unix::fs::symlink(to, &tmp)?;
         std::fs::rename(&tmp, &path)
     }
 

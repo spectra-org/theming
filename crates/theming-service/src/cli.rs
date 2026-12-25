@@ -54,6 +54,16 @@ pub fn status(out: &Out) {
             risk::describe(&s.target)
         );
     }
+    if let Some(c) = &m.cursor {
+        println!(
+            "  {:<10} share/icons/spectra-cursor -> {} ({} files, size {}; {})",
+            spectra_theming_core::cursor::TARGET,
+            spectra_theming_core::cursor::slot_theme(&c.slot),
+            c.files.len(),
+            c.size,
+            risk::describe(spectra_theming_core::cursor::TARGET)
+        );
+    }
     for c in &m.copies {
         println!("  {:<10} copy {}", c.target, c.path.display());
         if c.target == "obsidian"
@@ -97,8 +107,8 @@ pub fn electron(args: &[String]) -> anyhow::Result<()> {
 /// `after-switch <key>=<value>…`: the dconf keys a Home Manager switch just
 /// wrote (GVariant text, Stylix's `color-scheme`); theming's values go back
 /// over them, your prior is kept (`Engine::after_switch`). Never fails, so
-/// a switch never stops on it; nothing happens while theming is off or the
-/// dconf target is not on.
+/// a switch never stops on it; nothing happens while theming is off or
+/// neither the dconf nor the cursor target is on.
 pub fn after_switch(args: &[String], env: Env, engine: &Engine) {
     let switched: Vec<(String, String)> = args
         .iter()
@@ -118,19 +128,23 @@ pub fn after_switch(args: &[String], env: Env, engine: &Engine) {
     let Some(theme) = crate::serve::theme_path(&cfg, env).and_then(|p| read_theme(&p)) else {
         return;
     };
-    if let Some(want) = cfg.dconf_want(&theme.mode) {
+    let want = crate::serve::dconf_want(&cfg, &theme.mode, engine);
+    if !want.is_empty() {
         engine.after_switch(&want, &switched);
     }
 }
 
-/// `render --theme <file> --out <dir> [--icons primary|tonal] <target>…`: the
-/// built-in targets rendered with that theme, one file each under `<dir>`
-/// (`icons`: every installed app's icon; `palette`, `kvantum`: both files), as the home-manager module builds the fallbacks
+/// `render --theme <file> --out <dir> [--icons primary|tonal] [--cursor-source <dir>
+/// --cursor-size <px>] <target>…`: the built-in targets rendered with that theme,
+/// one file each under `<dir>` (`icons`: every installed app's icon; `palette`,
+/// `kvantum`: both files; `cursor`: slot a of the cursor theme), as the home-manager module builds the fallbacks
 /// from your Stylix colours. Writes only to `<dir>`.
 pub fn render(args: &[String]) -> anyhow::Result<()> {
     let mut theme = None;
     let mut dir = None;
     let mut style = icons::Style::default();
+    let mut cursor_source = None;
+    let mut cursor_size = spectra_theming_core::cursor::DEFAULT_SIZE;
     let mut names = Vec::new();
     let mut it = args.iter();
     while let Some(a) = it.next() {
@@ -142,6 +156,11 @@ pub fn render(args: &[String]) -> anyhow::Result<()> {
                 style = serde_json::from_value(s.into())
                     .with_context(|| format!("--icons {s:?}: primary or tonal"))?;
             }
+            "--cursor-source" => cursor_source = it.next().map(PathBuf::from),
+            "--cursor-size" => {
+                let s = it.next().map(String::as_str).unwrap_or_default();
+                cursor_size = s.parse().with_context(|| format!("--cursor-size {s:?}"))?;
+            }
             n => names.push(n.to_string()),
         }
     }
@@ -151,6 +170,20 @@ pub fn render(args: &[String]) -> anyhow::Result<()> {
     let t = read_theme(&theme).with_context(|| format!("reading {}", theme.display()))?;
     let out = Out::new(dir);
     for n in names {
+        if n == spectra_theming_core::cursor::TARGET {
+            let src = cursor_source
+                .as_ref()
+                .context("cursor needs --cursor-source")?;
+            let b =
+                crate::cursor::build_from(src, &t, "a", cursor_size).map_err(anyhow::Error::msg)?;
+            for (f, data) in &b.files {
+                out.write_bytes(f, data)?;
+            }
+            for (f, to) in &b.links {
+                out.link_to(f, to)?;
+            }
+            continue;
+        }
         let all = match n.as_str() {
             icons::TARGET => {
                 let installed = icons::data_dirs(&spectra_theming_core::paths::env);

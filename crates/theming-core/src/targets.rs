@@ -167,7 +167,7 @@ pub fn ansi_template(name: &str) -> Option<&'static str> {
 /// A file name inside theming's directory: relative, no `..`, at most one
 /// directory deep; or an icon in the icon theme (`icons::is_file`).
 pub fn valid_file(f: &str) -> bool {
-    if crate::icons::is_file(f) {
+    if crate::icons::is_file(f) || crate::cursor::is_file(f) {
         return true;
     }
     let parts: Vec<&str> = f.split('/').collect();

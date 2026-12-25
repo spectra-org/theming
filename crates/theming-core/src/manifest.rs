@@ -27,6 +27,25 @@ pub struct Manifest {
     /// put `prior` back while the key still holds `value`.
     #[serde(default, skip_serializing_if = "Vec::is_empty")]
     pub settings: Vec<Setting>,
+    /// The cursor theme theming wrote (the `cursor` target).
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub cursor: Option<CursorState>,
+}
+
+/// The cursor target's slots: what `off` and `revert` need without a config.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct CursorState {
+    /// The slot in use (`a` or `b`, `cursor::SLOTS`).
+    pub slot: String,
+    /// What it was rendered from (source, colours, size): the same key, no render.
+    pub key: String,
+    pub size: u32,
+    /// Every file and link written for it, both slots, relative to theming's directory.
+    pub files: Vec<String>,
+    /// The theme `off` and `revert` hand Hyprland back.
+    #[serde(default)]
+    pub fallback: Option<String>,
+    pub hyprctl: Vec<String>,
 }
 
 /// A dconf key theming wrote; values are GVariant text (`'prefer-dark'`).
@@ -160,6 +179,7 @@ mod tests {
             links: vec![],
             copies: vec![],
             settings: vec![],
+            cursor: None,
         };
         m.put(e("b", "1"));
         m.put(e("a", "1"));

@@ -14,9 +14,10 @@ use spectra_theming_core::manifest::Mirror;
 use spectra_theming_core::paths::{self, Env};
 use spectra_theming_core::targets::{self, Target};
 use spectra_theming_core::vaults::{self, Vaults};
-use spectra_theming_core::{dconf, kvantum};
+use spectra_theming_core::{cursor, dconf, kvantum};
 
 use crate::engine::Engine;
+use crate::engine::cursor::Want as CursorWant;
 use crate::out::Out;
 use crate::preview::{Pass, Plan};
 use crate::reload::Runner;
@@ -63,7 +64,9 @@ pub fn step_pass(cfg: &Config, env: Env, engine: &Engine, pass: Pass) {
     }
     if !cfg.enable {
         engine.copies(&[]);
+        engine.cursor_release();
         engine.settings(&[], &[]);
+        engine.cursor_remove();
         engine.apply(&ThemeFile::default(), &[], &fallback_of(cfg));
         return;
     }
@@ -80,9 +83,22 @@ pub fn step_pass(cfg: &Config, env: Env, engine: &Engine, pass: Pass) {
     if let Some(theme) = theme_path(cfg, env).and_then(|p| read_theme(&p)) {
         let t0 = std::time::Instant::now();
         engine.apply_only(&theme, &targets, &|n| pass.takes(n), &fallback_of(cfg));
-        if pass.takes(dconf::TARGET) {
-            let want = cfg.dconf_want(&theme.mode).unwrap_or_default();
-            engine.settings(&want, &cfg.dconf.command());
+        let cur = CursorWant::of(cfg, env);
+        // Turned off: Hyprland, then dconf get yours back, then the files go.
+        let dropped = cur.is_none() && engine.out.manifest().cursor.is_some();
+        match &cur {
+            // Never during the picker's preview: only a settled pick.
+            Some(w) if pass.takes(cursor::TARGET) && !theme.preview => engine.cursor(w, &theme),
+            Some(_) => {}
+            None if dropped => engine.cursor_release(),
+            None => {}
+        }
+        let cursor_now = cur.is_some() && pass.takes(cursor::TARGET) && !theme.preview;
+        if pass.takes(dconf::TARGET) || dropped || cursor_now {
+            engine.settings(&dconf_want(cfg, &theme.mode, engine), &cfg.dconf.command());
+        }
+        if dropped {
+            engine.cursor_remove();
         }
         if std::env::var_os("SPECTRA_THEMING_DEBUG").is_some() {
             let what = if theme.preview { "preview" } else { "pick" };
@@ -91,6 +107,15 @@ pub fn step_pass(cfg: &Config, env: Env, engine: &Engine, pass: Pass) {
         }
     }
     engine.copies(&copies);
+}
+
+/// The dconf keys theming holds now: the dconf target's and the cursor's.
+pub fn dconf_want(cfg: &Config, mode: &str, engine: &Engine) -> Vec<(String, String)> {
+    let mut want = cfg.dconf_want(mode).unwrap_or_default();
+    if cfg.cursor_on() {
+        want.extend(engine.cursor_setting());
+    }
+    want
 }
 
 /// The vaults that get the snippet: the ones you added, then your config's.
@@ -198,7 +223,13 @@ pub fn serve(env: Env, out: &Out, run: &dyn Runner) -> anyhow::Result<()> {
     if portal {
         crate::portal::spawn(out.root().to_path_buf());
     }
+    let cursor_before = out.manifest().cursor.map(|c| c.key);
     step(&cfg, env, &engine);
+    // Hyprland may have started with another cursor: the slot in use again,
+    // unless the first pass just switched to a new one.
+    if cfg.cursor_on() && !out.is_off() && out.manifest().cursor.map(|c| c.key) == cursor_before {
+        engine.cursor_reapply();
+    }
     let mut warned = std::collections::BTreeSet::new();
     crate::obsidian::warn_off(out, &mut warned);
     // Hyprland's config reloads: started once hyprland.lua is theming's.
