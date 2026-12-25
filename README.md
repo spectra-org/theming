@@ -36,7 +36,7 @@ spectra-theming revert   # remove everything it wrote
 
 ## Configuration
 
-Every setting and program: [spectra-org.github.io/apps/theming](https://spectra-org.github.io/apps/theming). Stylix, GTK 4 live updates, include lines for configs Home Manager doesn't manage, the stable file paths and per-app setup are in [`docs/details.md`](docs/details.md). The Zen and Electron loaders, the Prism patch, the qutebrowser hook, dconf and Kvantum are experimental.
+Every setting and program: [spectra-org.github.io/apps/theming](https://spectra-org.github.io/apps/theming). Stylix, GTK 4 live updates, include lines for configs Home Manager doesn't manage, the stable file paths and per-app setup are in [`docs/details.md`](docs/details.md). The Zen and Electron loaders, the Prism patch, the qutebrowser hook, dconf, Kvantum and the cursor theme are experimental.
 
 ## Development
 

@@ -1,5 +1,6 @@
 # programs.spectra.theming: light/dark beyond GTK 4 (132, 133): the dconf
-# target's command, icon variants and its step after a switch, the
+# target's command, icon variants and its step after a switch (the cursor
+# target's `cursor-theme` too), the
 # D-Bus-activated portal, the kvantum theme's name.
 {
     config,
@@ -16,9 +17,13 @@
     # (Stylix's gnome target: color-scheme "default" with polarity "either").
     iface = lib.attrByPath ["dconf" "settings" "org/gnome/desktop/interface"] {} config;
     gvariant = s: "'${lib.replaceStrings ["\\" "'"] ["\\\\" "\\'"] s}'";
-    switched = lib.concatMap (k:
-        lib.optional (lib.isString (iface.${k} or null))
-        "/org/gnome/desktop/interface/${k}=${gvariant iface.${k}}") ["color-scheme" "icon-theme"];
+    # HM's gtk module writes cursor-theme too (Stylix's cursor): the cursor target's key.
+    held = lib.optionals (on "dconf") ["color-scheme" "icon-theme"] ++ lib.optional (on "cursor") "cursor-theme";
+    switched =
+        lib.concatMap (k:
+            lib.optional (lib.isString (iface.${k} or null))
+            "/org/gnome/desktop/interface/${k}=${gvariant iface.${k}}")
+        held;
     dbusRun = "${pkgs.dbus}/bin/dbus-run-session --dbus-daemon=${pkgs.dbus}/bin/dbus-daemon";
 in {
     options.programs.spectra.theming.portal.activation = lib.mkEnableOption ''
@@ -41,7 +46,7 @@ in {
         # Home Manager's dconf step writes those keys at every switch: theming's
         # value goes back right after it (your prior kept); a no-op while
         # theming is off or has not written the key yet.
-        (lib.mkIf (on "dconf" && switched != []) {
+        (lib.mkIf ((on "dconf" || on "cursor") && switched != []) {
             home.activation.spectraThemingDconf = config.lib.dag.entryAfter ["dconfSettings"] ''
                 if [[ -v DBUS_SESSION_BUS_ADDRESS ]]; then spectraDbus=""; else spectraDbus=${lib.escapeShellArg dbusRun}; fi
                 run $spectraDbus ${th.package}/bin/spectra-theming after-switch ${lib.escapeShellArgs switched} || true

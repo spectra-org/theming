@@ -12,7 +12,7 @@
     anySpectra = lib.any (n: (cfg.${n}.enable or false)) ["music" "calendar" "home" "vault"] || (cfg.shell.enable or false);
 in {
     options.programs.spectra.theming.apps = lib.mkOption {
-        type = lib.types.listOf (lib.types.enum ["kitty" "btop" "tmux" "hyprland" "vesktop" "fish" "nvim" "starship" "obsidian" "gtk" "zen" "zen-web" "vimium" "signal" "element" "teams" "prism" "qutebrowser" "icons" "palette" "dconf" "kvantum"]);
+        type = lib.types.listOf (lib.types.enum ["kitty" "btop" "tmux" "hyprland" "vesktop" "fish" "nvim" "starship" "obsidian" "gtk" "zen" "zen-web" "vimium" "signal" "element" "teams" "prism" "qutebrowser" "icons" "palette" "dconf" "kvantum" "cursor"]);
         default = [];
         example = ["kitty" "btop" "tmux" "hyprland" "vesktop" "fish" "nvim" "starship" "zen"];
         description = ''
@@ -44,7 +44,12 @@ in {
             `Spectra` from the live colours in `~/.config/Kvantum/Spectra`,
             named in kvantum.kvconfig (`qt.kvantum`); Qt apps take it at
             their start (Kvantum never re-reads). Other configs: one line
-            each, in `files.<target>.includeLine`.
+            each, in `files.<target>.includeLine`. `cursor` (experimental):
+            Stylix's cursor theme (`settings.cursor.source`, needs SVG
+            cursors: catppuccin-cursors) in the live colours, applied at once
+            (`hyprctl setcursor`, dconf's `cursor-theme`; X11 apps at their
+            restart); `XCURSOR_THEME` and `HYPRCURSOR_THEME` name it (next
+            login). Drop your own `hyprctl setcursor` at Hyprland's start.
         '';
     };
 

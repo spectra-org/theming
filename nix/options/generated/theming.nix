@@ -5,6 +5,12 @@
 let
   t = lib.types;
   d.Colours = t.enum [ "ansi" "truecolor" ];
+  d.Cursor = t.submodule { options = {
+    fallback = o.opt { type = t.str; description = "The cursor theme Hyprland gets back at `off` and a revert (a name for\n`hyprctl setcursor`); none: Hyprland keeps theming's until its\nrestart. Home Manager: Stylix's cursor name."; rust = null; };
+    hyprctl = o.opt { type = t.str; description = "The hyprctl command. Default: `hyprctl` from PATH."; rust = null; };
+    size = o.opt { type = (t.ints.between 8 256); description = "The cursor size in px (Hyprland's; the XCursor files hold it, 1.5×\nand 2×). Default 24; Home Manager: Stylix's."; rust = null; };
+    source = o.opt { type = t.str; description = "The cursor theme to recolour: its folder, with SVG cursors in\n`cursors_scalable/` (catppuccin-cursors, any flavour). Needed by the\n`cursor` target. Home Manager: Stylix's cursor."; rust = null; };
+  }; };
   d.Dconf = t.submodule { options = {
     command = o.opt { type = t.str; description = "The dconf command (`dconf read|write|reset`). Default: `dconf` from\nPATH; Home Manager sets the packaged one."; rust = null; };
   }; };
@@ -54,6 +60,7 @@ let
   }; };
 in
 {
+  cursor = o.opt { type = d.Cursor; description = "The cursor target (experimental): a cursor theme in the theme's\ncolours, applied live (Hyprland, dconf's `cursor-theme`)."; };
   dconf = o.opt { type = d.Dconf; description = "The dconf target (experimental, off unless listed): light/dark and\n`icons.variants` in dconf, the prior values put back by `off`/`revert`."; };
   enable = o.opt { type = t.bool; description = "Recolour other apps with Spectra's theme (the targets below).\nDefault: on in theming.toml (its own file), off as `[theming]` in config.toml."; rust = true; };
   fallback = o.opt { type = t.str; description = "A directory with each target's file rendered with your own (Stylix)\ncolours, written back by `off` and on a revert. The home-manager module\nbuilds it from Stylix's colours."; rust = null; };
@@ -63,7 +70,7 @@ in
   preview = o.opt { type = d.Preview; description = "While the wallpaper picker previews a picture: `all` (default) recolours\nevery app once the selection rests `preview_delay_ms` (GTK and Zen's\nweb pages a little later), `fast` only the quick ones (GTK and web pages\nfollow the pick), `none` no app (they all follow the pick)."; rust = "all"; };
   preview_delay_ms = o.opt { type = (t.ints.between 0 5000); description = "How long the picker's selection rests before apps follow its preview,\nin ms. Default 300."; rust = null; };
   prism = o.opt { type = d.Prism; description = "The prism target's folder."; };
-  targets = o.opt { type = (t.attrsOf d.TargetConfig); description = "Targets by name. Built-in: `kitty`, `btop`, `tmux`, `hyprland`,\n`vesktop`, `fish`, `nvim`, `starship`, `obsidian`, `gtk`, `zen`,\n`zen-web`, `vimium`, `icons`, `palette` (palette.yaml and palette.json, the\nbase16 colours for other tools), `kvantum` (a Kvantum theme `Spectra`,\nfor Qt apps at their start), `dconf` (only the ones listed and enabled run; `starship` needs\n`template`, your starship.toml with `palette = \"spectra\"`; `zen-web`\nneeds `web`); any other name is your own and needs `template` and `file`."; };
+  targets = o.opt { type = (t.attrsOf d.TargetConfig); description = "Targets by name. Built-in: `kitty`, `btop`, `tmux`, `hyprland`,\n`vesktop`, `fish`, `nvim`, `starship`, `obsidian`, `gtk`, `zen`,\n`zen-web`, `vimium`, `icons`, `palette` (palette.yaml and palette.json, the\nbase16 colours for other tools), `kvantum` (a Kvantum theme `Spectra`,\nfor Qt apps at their start), `cursor` (the `cursor` table), `dconf` (only the ones listed and enabled run; `starship` needs\n`template`, your starship.toml with `palette = \"spectra\"`; `zen-web`\nneeds `web`); any other name is your own and needs `template` and `file`."; };
   theme = o.opt { type = t.str; description = "The theme.json to follow. Default: Spectra's\n(`$XDG_STATE_HOME/spectra/theme.json`)."; rust = null; };
   vesktop = o.opt { type = d.Vesktop; description = "The vesktop target's folder."; };
   web = o.opt { type = d.Web; description = "Web pages (the `zen-web` target): Catppuccin userstyles for the sites\nyou pick, in Spectra's colours, live in Zen (instead of Stylus)."; };

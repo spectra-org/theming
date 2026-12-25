@@ -22,5 +22,6 @@ _: {
         ./wrappers.nix
         ./terminal.nix
         ./live.nix
+        ./cursor.nix
     ];
 }

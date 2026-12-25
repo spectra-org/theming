@@ -21,7 +21,7 @@
     # undo them in memory. Obsidian's is an empty snippet: off, the vault's own theme shows.
     dir = pkgs.runCommand "spectra-theming-fallback" {} (''
             ${th.package}/bin/spectra-theming render --theme ${theme} --out $out \
-              ${lib.concatStringsSep " " (lib.filter (a: !lib.elem a ["vesktop" "fish" "nvim" "starship" "obsidian" "zen" "zen-web" "vimium" "signal" "element" "teams" "qutebrowser" "icons" "palette" "dconf"]) th.apps)}
+              ${lib.concatStringsSep " " (lib.filter (a: !lib.elem a ["vesktop" "fish" "nvim" "starship" "obsidian" "zen" "zen-web" "vimium" "signal" "element" "teams" "qutebrowser" "icons" "palette" "dconf" "cursor"]) th.apps)}
         ''
         + lib.optionalString (lib.elem "obsidian" th.apps) ''
             mkdir -p $out/obsidian
